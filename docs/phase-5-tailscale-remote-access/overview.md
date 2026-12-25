@@ -1,4 +1,4 @@
-# Phase 5: Remote Access Overview 🔐
+# Phase 5: Remote Access Overview
 
 ---
 
@@ -14,8 +14,7 @@
 
 ---
 
-
-## 📖 Overview
+## Overview
 
 Phase 5 adds the **secure remote administration layer** to the homelab.
 
@@ -33,7 +32,7 @@ Phase 5 builds on that by creating a **private remote admin path** into the envi
 
 ---
 
-## 🎯 Objectives
+## Objectives
 
 The goals of this phase were to:
 
@@ -46,7 +45,7 @@ The goals of this phase were to:
 
 ---
 
-## 🧱 Remote Access Design
+## Remote Access Design
 
 Tailscale was used as the secure remote access platform for this phase.
 
@@ -64,7 +63,7 @@ This created a private remote path that did not require exposing SSH directly to
 
 ---
 
-## 🖥️ Devices Joined to the Tailnet
+## Devices Joined to the Tailnet
 
 The following devices were added to the tailnet:
 
@@ -79,7 +78,7 @@ MagicDNS naming was used so the Raspberry Pi devices could be reached by clean h
 
 ---
 
-## 🔐 Why Tailscale Was Chosen
+## Why Tailscale Was Chosen
 
 Tailscale was chosen for Phase 5 because it provided:
 
@@ -94,7 +93,7 @@ For this phase, SSH over the Tailscale private path was used rather than adding 
 
 ---
 
-## 🛡️ Security Approach
+## Security Approach
 
 The key security decisions for this phase were:
 
@@ -105,13 +104,13 @@ The key security decisions for this phase were:
 - SSH service verified on both Pi nodes
 - Tailscale SSH enabled on both Pi nodes for future controlled access
 
-[SSH service active on dns-primary](../../screenshots-redacted/phase-5/)
+[SSH service active on dns-primary](../../screenshots-redacted/phase-5/13-dns-primary-ssh-service-active.png)
 
-[SSH service active on dns-secondary](../../screenshots-redacted/phase-5/)
+[SSH service active on dns-secondary](../../screenshots-redacted/phase-5/14-dns-secondary-ssh-service-active.png)
 
 ---
 
-## ✅ Validation Summary
+## Validation Summary
 
 Phase 5 was validated by confirming:
 
@@ -125,13 +124,13 @@ Phase 5 was validated by confirming:
 - Tailscale SSH was enabled on both Pi nodes
 - no public SSH port forwarding was needed
 
-[dns-primary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/)
+[dns-primary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/06-dns-primary-tailscale-authenticated-status.png)
 
-[dns-secondary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/)
+[dns-secondary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/09-dns-secondary-tailscale-status.png)
 
 ---
 
-## 🏁 Outcome
+## Outcome
 
 Phase 5 completed the secure remote admin layer of the project.
 
@@ -146,12 +145,11 @@ At the end of this phase, the homelab had:
 
 ---
 
-## 🚀 Next Step
+## Next Step
 
-With the first five phases complete, the next major area of growth is:
-
-- managed switching
-- VLANs and segmentation
-- stronger network separation
-- migration of monitoring to a dedicated always-on host
-- deeper infrastructure services on future workstation / Proxmox hardware
+Later phases completed [subnet routing](../phase-5.5-tailscale-subnet-router/),
+[Proxmox hosting and monitoring migration](../phase-6-proxmox-omada-foundation/),
+and [RustDesk access and VM hardening](../phase-6.5-rustdesk-remote-access/).
+Managed routing and switching were completed in
+[netlab](https://github.com/stayZ3RO/netlab). VLANs, segmentation and firewall
+policy remain planned there.

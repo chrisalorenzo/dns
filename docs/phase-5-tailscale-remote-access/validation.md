@@ -1,4 +1,4 @@
-# Phase 5: Validation 🧪
+# Phase 5: Validation
 
 ---
 
@@ -14,8 +14,7 @@
 
 ---
 
-
-## 📖 Purpose
+## Purpose
 
 This document captures the validation steps used to confirm that secure remote access works correctly for the homelab.
 
@@ -29,7 +28,7 @@ The validation process focused on:
 
 ---
 
-## Validation 1: Tailnet Creation 🌐
+## Validation 1: Tailnet Creation
 
 ### Validation performed
 
@@ -49,7 +48,7 @@ Passed ✅
 
 ---
 
-## Validation 2: Windows Admin Device Enrollment 💻
+## Validation 2: Windows Admin Device Enrollment
 
 ### Validation performed
 
@@ -67,7 +66,7 @@ Passed ✅
 
 ---
 
-## Validation 3: Second Admin Device Enrollment 🖥️
+## Validation 3: Second Admin Device Enrollment
 
 ### Validation performed
 
@@ -85,7 +84,7 @@ Passed ✅
 
 ---
 
-## Validation 4: dns-primary Tailnet Enrollment 📡
+## Validation 4: dns-primary Tailnet Enrollment
 
 ### Validation performed
 
@@ -104,15 +103,15 @@ Installed and authenticated Tailscale on `dns-primary`.
 
 Passed ✅
 
-[Tailscale installation started on dns-primary](../../screenshots-redacted/phase-5/)
+[Tailscale installation started on dns-primary](../../screenshots-redacted/phase-5/05-dns-primary-tailscale-install-started.png)
 
-[dns-primary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/)
+[dns-primary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/06-dns-primary-tailscale-authenticated-status.png)
 
-[dns-primary visible in Tailscale admin console](../../screenshots-redacted/phase-5/)
+[dns-primary visible in Tailscale admin console](../../screenshots-redacted/phase-5/07-dns-primary-visible-in-admin-console.png)
 
 ---
 
-## Validation 5: dns-secondary Tailnet Enrollment 📡
+## Validation 5: dns-secondary Tailnet Enrollment
 
 ### Validation performed
 
@@ -131,13 +130,13 @@ Installed and authenticated Tailscale on `dns-secondary`.
 
 Passed ✅
 
-[Tailscale installation and authentication on dns-secondary](../../screenshots-redacted/phase-5/)
+[Tailscale installation and authentication on dns-secondary](../../screenshots-redacted/phase-5/08-dns-secondary-tailscale-install-authenticated.png)
 
-[dns-secondary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/)
+[dns-secondary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/09-dns-secondary-tailscale-status.png)
 
 ---
 
-## Validation 6: All Core Devices Visible in Tailnet ✅
+## Validation 6: All Core Devices Visible in Tailnet
 
 ### Validation performed
 
@@ -160,7 +159,7 @@ Passed ✅
 
 ---
 
-## Validation 7: Tailscale SSH Enabled 🔐
+## Validation 7: Tailscale SSH Enabled
 
 ### Validation performed
 
@@ -180,13 +179,13 @@ The command should complete successfully on each Pi node.
 
 Passed ✅
 
-[Tailscale SSH enabled on dns-primary](../../screenshots-redacted/phase-5/)
+[Tailscale SSH enabled on dns-primary](../../screenshots-redacted/phase-5/11-dns-primary-tailscale-ssh-enabled.png)
 
-[Tailscale SSH enabled on dns-secondary](../../screenshots-redacted/phase-5/)
+[Tailscale SSH enabled on dns-secondary](../../screenshots-redacted/phase-5/12-dns-secondary-tailscale-ssh-enabled.png)
 
 ---
 
-## Validation 8: SSH Service Status on Pi Nodes 🧪
+## Validation 8: SSH Service Status on Pi Nodes
 
 ### Validation performed
 
@@ -209,13 +208,13 @@ The SSH service should show:
 
 Passed ✅
 
-[SSH service active on dns-primary](../../screenshots-redacted/phase-5/)
+[SSH service active on dns-primary](../../screenshots-redacted/phase-5/13-dns-primary-ssh-service-active.png)
 
-[SSH service active on dns-secondary](../../screenshots-redacted/phase-5/)
+[SSH service active on dns-secondary](../../screenshots-redacted/phase-5/14-dns-secondary-ssh-service-active.png)
 
 ---
 
-## Validation 9: Admin Endpoint Testing Note 📌
+## Validation 9: Admin Endpoint Testing Note
 
 ### Validation performed
 
@@ -233,7 +232,7 @@ This clarified that the correct admin path was the Windows Tailscale client rath
 
 ---
 
-## Validation 10: No Public SSH Exposure 🚫
+## Validation 10: No Public SSH Exposure
 
 ### Validation performed
 
@@ -251,7 +250,7 @@ The homelab remained remotely manageable without exposing SSH directly to the pu
 
 ---
 
-## 🏁 Conclusion
+## Conclusion
 
 Phase 5 validation confirmed that the homelab now has:
 

@@ -1,4 +1,9 @@
-# Phase 3: Validation and Failover Tests 🧪
+# Phase 3: Validation and Failover Tests
+
+> **Superseded procedure.** Retained as the Phase 3 record, superseded by
+> [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Gravity Sync was replaced by Nebula Sync. These steps and failure tests
+> must not be run against current infrastructure.
 
 ---
 
@@ -17,8 +22,7 @@
 
 ---
 
-
-## 📖 Purpose
+## Purpose
 
 This document captures the validation testing performed during Phase 3.
 
@@ -26,7 +30,7 @@ The goal was to prove that the HA DNS design worked under normal conditions and 
 
 ---
 
-## ✅ Validation Areas
+## Validation Areas
 
 The following areas were tested:
 
@@ -40,7 +44,7 @@ The following areas were tested:
 
 ---
 
-## 1. Gravity Sync Validation 🔄
+## 1. Gravity Sync Validation
 
 Gravity Sync was validated to confirm both Pi-hole nodes had matching configuration.
 
@@ -54,7 +58,7 @@ Gravity Sync was validated to confirm both Pi-hole nodes had matching configurat
 
 ---
 
-## 2. VIP Ownership Before Failover ⚖️
+## 2. VIP Ownership Before Failover
 
 Before failover testing, the VIP was confirmed on the primary node.
 
@@ -68,7 +72,7 @@ Before failover testing, the VIP was confirmed on the primary node.
 
 ---
 
-## 3. VIP Failover Test 🔁
+## 3. VIP Failover Test
 
 Failover was triggered by stopping keepalived on the active node.
 
@@ -86,7 +90,7 @@ After failover, the secondary node became active.
 
 ---
 
-## 4. DNS After Failover 📡
+## 4. DNS After Failover
 
 After the VIP moved, DNS was tested from the client side.
 
@@ -100,7 +104,7 @@ After the VIP moved, DNS was tested from the client side.
 
 ---
 
-## 5. Ad Blocking After Failover 🧱
+## 5. Ad Blocking After Failover
 
 A blocked domain was tested after failover to confirm Pi-hole filtering still worked.
 
@@ -114,7 +118,7 @@ A blocked domain was tested after failover to confirm Pi-hole filtering still wo
 
 ---
 
-## 6. Primary Recovery Check ✅
+## 6. Primary Recovery Check
 
 After testing, the original primary node was verified again.
 
@@ -128,7 +132,7 @@ After testing, the original primary node was verified again.
 
 ---
 
-## 🏁 Final Result
+## Final Result
 
 The HA DNS design passed validation.
 

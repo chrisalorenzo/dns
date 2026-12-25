@@ -54,7 +54,7 @@
     <text x="42" y="387" class="name">Deco mesh router</text>
     <text x="42" y="403" class="m">Router, DHCP and Wi-Fi</text>
     <text x="42" y="417" class="m">LAN 192.0.2.0/24</text>
-    <text x="42" y="431" class="cd">DHCP DNS: VIP 192.0.2.20</text>
+    <text x="42" y="431" class="cd">DHCP DNS: VIP 192.0.2.10</text>
   </g>
     <polyline points="147,154 147,182" class="l wan"/>
     <polyline points="147,240 147,268" class="l wan"/>
@@ -78,7 +78,7 @@
   <g id="vip">
     <rect x="440" y="150" width="210" height="58" rx="6" class="boxa"/>
     <text x="450" y="169" class="name">DNS VIP</text>
-    <text x="450" y="185" class="cd">192.0.2.20 port 53</text>
+    <text x="450" y="185" class="cd">192.0.2.10 port 53</text>
   </g>
   <g id="dns-primary">
     <rect x="326" y="250" width="210" height="128" rx="6" class="box"/>
@@ -88,6 +88,7 @@
     <text x="336" y="313" class="m">Pi-hole</text>
     <text x="336" y="327" class="m">Unbound 127.0.0.1#5335</text>
     <text x="336" y="341" class="m">Keepalived, VIP owner</text>
+    <text x="336" y="355" class="m">Node Exporter</text>
   </g>
   <g id="dns-secondary">
     <rect x="554" y="250" width="210" height="128" rx="6" class="box"/>
@@ -97,6 +98,7 @@
     <text x="564" y="313" class="m">Pi-hole</text>
     <text x="564" y="327" class="m">Unbound 127.0.0.1#5335</text>
     <text x="564" y="341" class="m">Keepalived, standby</text>
+    <text x="564" y="355" class="m">Node Exporter</text>
   </g>
     <polyline points="510,208 510,230 431,230 431,250" class="l dns"/>
     <polyline points="580,208 580,230 659,230 659,250" class="l off"/>
@@ -117,7 +119,7 @@
   <g id="omada">
     <rect x="326" y="580" width="236" height="86" rx="6" class="box"/>
     <text x="336" y="599" class="name">Omada Controller</text>
-    <text x="336" y="615" class="m">LXC, 192.0.2.10</text>
+    <text x="336" y="615" class="m">LXC, 192.0.2.30</text>
     <text x="336" y="629" class="d">Retired later</text>
   </g>
   <g id="metrics">
@@ -126,7 +128,7 @@
     <text x="590" y="615" class="m">Docker, 192.0.2.81</text>
     <text x="590" y="629" class="m">Prometheus, Grafana</text>
     <text x="590" y="643" class="m">Alertmanager</text>
-    <text x="590" y="657" class="m">Node and Blackbox exporters</text>
+    <text x="590" y="657" class="m">Blackbox Exporter</text>
   </g>
   <g id="rustdesk">
     <rect x="834" y="580" width="230" height="86" rx="6" class="box"/>

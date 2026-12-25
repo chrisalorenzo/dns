@@ -1,4 +1,10 @@
-# Phase 1 Step-by-Step: Network Control 🧱
+# Phase 1 Step-by-Step: Network Control
+
+> **Superseded procedure.** This is the historical implementation record.
+> It is superseded by the [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Current network work is documented in [netlab](https://github.com/stayZ3RO/netlab).
+> These steps must not be run against current infrastructure. Addresses are
+> documentation examples, not live connection details.
 
 ## Goal
 

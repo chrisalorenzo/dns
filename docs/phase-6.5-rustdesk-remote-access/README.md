@@ -1,4 +1,9 @@
-# Phase 6.5: RustDesk Remote Access & VM Hardening 🔐
+# Phase 6.5: RustDesk Remote Access & VM Hardening
+
+> **Historical phase record.** Portainer Server was deployed on `container-admin-host`, with an Agent on
+> `metrics-host`. Portainer is no longer current and has not been removed.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ![status](https://img.shields.io/badge/status-complete-brightgreen)
 ![remote access](https://img.shields.io/badge/remote%20access-RustDesk-0ea5e9)
@@ -14,14 +19,14 @@ Phase 6.5 added self-hosted RustDesk remote access and VM hardening to the lab.
 
 RustDesk server components were deployed in a dedicated Debian VM and kept LAN-only for this project. The monitoring VM was also cleaned up with Docker log rotation, Prometheus retention limits, Portainer Agent, disk expansion, and final backup validation.
 
-
 ## Final Phase 6.5 Scope
 
 Phase 6.5 originally focused on self-hosted RustDesk remote access and VM hardening.
 
 During final Project 1 cleanup, this phase was expanded to include Docker visibility using a dedicated `container-admin-host` VM running Portainer Server and a Portainer Agent on the existing `metrics-host` VM.
 
-This keeps responsibilities separated:
+The historical deployment separated responsibilities as follows. Portainer
+is no longer current and has not been removed:
 
 | VM | Responsibility |
 |---|---|

@@ -1,11 +1,15 @@
-# Phase 6 Validation: Proxmox, Omada & Docker Monitoring Foundation ✅
+# Phase 6 Validation: Proxmox, Omada & Docker Monitoring Foundation
+
+> **Historical phase record.** The Omada controller was deployed in Phase 6 and is now retired.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ## Validation Summary
 
 | Validation Item | Expected Result | Status |
 |---|---|---|
 | Proxmox host online | Host reachable at `192.0.2.80` | Passed |
-| Omada Controller online | Controller reachable at `192.0.2.10:8043` | Passed |
+| Omada Controller online | Controller reachable at `192.0.2.30:8043` | Passed |
 | ER605 preconfigured | LAN/DHCP/DNS staged before cutover | Passed |
 | Docker monitoring VM running | VM online at `192.0.2.81` | Passed |
 | Monitoring stack migrated | Grafana/Prometheus stack runs from VM | Passed |
@@ -27,9 +31,9 @@ Result: Proxmox host is online and hosting lab services.
 
 ## 2. Omada Controller Validation
 
-[Omada Controller dashboard](../../screenshots/phase-6/)
+[Omada Controller dashboard](../../screenshots/phase-6/04-controller-dashboard.jpeg)
 
-Result: Omada Controller is running from the Proxmox LXC.
+Historical result: Omada Controller ran from the Proxmox LXC. It is now retired.
 
 ---
 
@@ -93,4 +97,7 @@ Result: Managed switch was adopted and tested before future cutover work.
 
 Phase 6 passed validation.
 
-The lab now has a dedicated Proxmox infrastructure foundation, Omada Controller, Docker monitoring VM, staged ER605 config, managed switch pre-staging, and backup coverage.
+At the end of Phase 6, the lab had the recorded Proxmox foundation, Omada
+Controller, monitoring VM, ER605 staging, switch pre-staging and created
+backups. This is a historical result, not the current service inventory.
+The record does not establish a backup restore test.

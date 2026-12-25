@@ -1,4 +1,4 @@
-# Documentation Hub 📚
+# Documentation Hub
 
 This folder contains the phase-by-phase documentation for the completed Home Network Infrastructure Lab.
 

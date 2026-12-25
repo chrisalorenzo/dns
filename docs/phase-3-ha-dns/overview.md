@@ -1,4 +1,8 @@
-# Phase 3: High Availability DNS 🛡️
+# Phase 3: High Availability DNS
+
+> **Historical phase record.** Gravity Sync was used in Phase 3 and has been replaced by Nebula Sync.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ---
 
@@ -17,8 +21,7 @@
 
 ---
 
-
-## 📖 Overview
+## Overview
 
 Phase 3 expands the lab from a **single-node Pi-hole deployment** into a **high-availability DNS platform**.
 
@@ -34,7 +37,7 @@ To remove that single point of failure, Phase 3 introduced:
 
 ---
 
-## 🎯 Goals
+## Goals
 
 The goals of this phase were to:
 
@@ -46,9 +49,9 @@ The goals of this phase were to:
 
 ---
 
-## 🧱 Core Components
+## Core Components
 
-### Pi-hole 🕳️
+### Pi-hole
 
 Pi-hole continues to provide:
 
@@ -57,9 +60,10 @@ Pi-hole continues to provide:
 - local DNS control
 - query visibility
 
-### Gravity Sync 🔄
+### Gravity Sync
 
-Gravity Sync keeps both Pi-hole nodes aligned by replicating Pi-hole configuration between them.
+Gravity Sync kept both Pi-hole nodes aligned during Phase 3 by replicating
+Pi-hole configuration. Nebula Sync replaced it; see [current status](../../phase-state.md).
 
 That keeps them consistent:
 
@@ -68,13 +72,13 @@ That keeps them consistent:
 - local DNS records stay consistent
 - both nodes behave the same during failover
 
-### keepalived ⚖️
+### keepalived
 
 keepalived provides the **Virtual IP**, or **VIP**, that clients use as their DNS target.
 
 Instead of pointing devices directly to one Pi-hole node, clients use the VIP. If the active node fails, the VIP moves to the secondary node.
 
-### Unbound 🌐
+### Unbound
 
 Unbound was added to both Pi-hole nodes to provide **local recursive DNS resolution**.
 
@@ -82,7 +86,7 @@ This means each Pi-hole node can resolve DNS queries directly instead of dependi
 
 ---
 
-## 🧭 Architecture Summary
+## Architecture Summary
 
 ```text
 Internet
@@ -108,7 +112,7 @@ Recursive DNS Resolution
 
 ---
 
-## ✅ What Was Implemented
+## What Was Implemented
 
 This phase included the following work:
 
@@ -126,7 +130,7 @@ This phase included the following work:
 
 ---
 
-## 📸 High-Level Evidence
+## High-Level Evidence
 
 The detailed screenshot walkthrough is documented in the [Step-by-Step Guide](./step-by-step.md). This overview only includes the major proof points.
 
@@ -148,7 +152,7 @@ The detailed screenshot walkthrough is documented in the [Step-by-Step Guide](./
 
 ---
 
-## 🧪 Validation Summary
+## Validation Summary
 
 Phase 3 was considered successful after confirming:
 
@@ -164,7 +168,7 @@ Phase 3 was considered successful after confirming:
 
 ---
 
-## 🧠 Lessons Learned
+## Lessons Learned
 
 - high availability requires more than just adding a second node
 - configuration consistency matters as much as node redundancy
@@ -175,7 +179,7 @@ Phase 3 was considered successful after confirming:
 
 ---
 
-## 🏁 Outcome
+## Outcome
 
 Phase 3 successfully transformed the lab from a **single-node DNS deployment** into a **redundant HA DNS platform**.
 
@@ -189,6 +193,7 @@ At the end of this phase, the environment had:
 
 ---
 
-## 🚀 Next Step
+## Next Step
 
-With the HA DNS layer complete, the next phase is to build **monitoring and alerting** so the environment can be observed more like a production service.
+The successor was [Phase 4 monitoring and alerting](../phase-4-monitoring-alerting/),
+which is complete. This is the historical phase transition.

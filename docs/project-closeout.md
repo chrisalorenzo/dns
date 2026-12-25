@@ -43,13 +43,13 @@ AT&T Gateway with IP Passthrough
 Deco Mesh Router
   ↓
 Home LAN - 192.0.2.0/24
-  ├── HA DNS VIP - 192.0.2.20
+  ├── HA DNS VIP - 192.0.2.10
   ├── dns-primary - 192.0.2.60
   ├── dns-secondary - 192.0.2.61
   ├── Proxmox Host - 192.0.2.80
   ├── Docker Monitoring VM - 192.0.2.81
   ├── RustDesk Server VM - 192.0.2.83
-  └── Omada Controller LXC - 192.0.2.10
+  └── Omada Controller LXC - 192.0.2.30
 ```
 
 ---

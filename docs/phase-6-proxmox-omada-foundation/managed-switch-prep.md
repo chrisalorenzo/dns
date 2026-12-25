@@ -1,5 +1,10 @@
 # Managed Switch Pre-Staging
 
+> **Superseded plan and procedure.** The pre-cutover design was superseded
+> by the completed [netlab cutover](https://github.com/stayZ3RO/netlab) and
+> the 2026-09-27 UniFi gateway and switch refresh. The steps below must not
+> be run. They preserve the original staging record, not current targets.
+
 ## Overview
 
 This document covers managed switch pre-staging completed before the later managed network cutover work.
@@ -26,7 +31,7 @@ The staging process confirmed:
 
 ---
 
-## Current Switch State
+## Switch State During Pre-Staging
 
 During pre-staging, the switch received a temporary DHCP address from the current Deco-managed network.
 
@@ -34,7 +39,7 @@ During pre-staging, the switch received a temporary DHCP address from the curren
 |---|---:|---|
 | Temporary Staging IP | `192.0.2.59` | Assigned during pre-cutover testing |
 | Planned Final Management IP | `192.0.2.2` | To be assigned/reserved after ER605 cutover |
-| Omada Controller | `192.0.2.10` | Controller used to adopt/manage the switch |
+| Omada Controller | `192.0.2.30` | Controller used to adopt/manage the switch |
 | VLAN State | Default LAN / VLAN 1 only | No VLAN segmentation yet |
 
 The switch could not be reserved as `192.0.2.2` from the Deco DHCP interface during staging, so the temporary DHCP address was kept for Phase 6 validation.
@@ -43,14 +48,14 @@ The target management IP for the switch was documented as `192.0.2.2` for the la
 
 ---
 
-## Target Managed Network Switch Configuration
+## Historical Target Switch Configuration
 
 | Item | Planned Value |
 |---|---:|
 | Managed Switch IP | `192.0.2.2` |
 | Gateway | `192.0.2.1` |
-| DNS | `192.0.2.20` |
-| Controller | `192.0.2.10` |
+| DNS | `192.0.2.10` |
+| Controller | `192.0.2.30` |
 | VLAN State | Flat LAN during Project 1; VLANs deferred to separate managed network project |
 
 ---
@@ -70,14 +75,16 @@ The target management IP for the switch was documented as `192.0.2.2` for the la
 
 During Phase 6 staging, Port 1 was used as a temporary uplink to the existing working LAN.
 
-During the later managed network cutover, Port 1 is intended to become the uplink to the ER605 LAN.
+The plan assigned Port 1 as the later ER605 LAN uplink. The later cutover
+record is in netlab; this staging record does not establish the final port
+or address assignment.
 
 ---
 
 ## Steps Completed
 
 1. Connected the managed switch to the current working LAN.
-2. Opened the Omada Controller at `https://192.0.2.10:8043`.
+2. Opened the Omada Controller at `https://192.0.2.30:8043`.
 3. Confirmed the switch appeared as pending adoption.
 4. Adopted the switch into Omada.
 5. Kept the switch on the default LAN / VLAN 1.
@@ -94,18 +101,18 @@ Validation was performed from a client connected through the managed switch.
 ```powershell
 ipconfig /all
 ping 192.0.2.1
+ping 192.0.2.30
 ping 192.0.2.10
-ping 192.0.2.20
 ping 192.0.2.59
 ping 192.0.2.80
 ping 192.0.2.81
-nslookup google.com 192.0.2.20
+nslookup google.com 192.0.2.10
 ```
 
 Browser validation:
 
 ```text
-Omada:    https://192.0.2.10:8043
+Omada:    https://192.0.2.30:8043
 Proxmox:  https://192.0.2.80:8006
 Grafana:  http://192.0.2.81:3000
 ```
@@ -132,7 +139,7 @@ This screenshot shows the managed switch successfully adopted into Omada.
 
 ### Omada Controller Dashboard
 
-[Omada Controller dashboard](../../screenshots/phase-6/switch-prep/)
+[Omada Controller dashboard](../../screenshots/phase-6/switch-prep/04-controller-dashboard.jpeg)
 
 This screenshot confirms the Omada Controller was reachable and managing the network environment during switch staging.
 
@@ -152,13 +159,16 @@ The managed switch was successfully pre-staged.
 
 The switch was adopted into Omada, validated on the existing flat LAN, and confirmed ready for the later managed network cutover.
 
-The final switch management IP of `192.0.2.2` will be assigned after the ER605 becomes the active router/DHCP server.
+The plan proposed `192.0.2.2` after the ER605 cutover. This record does not
+prove that reservation was made; the gateway and switch were later replaced.
 
 ---
 
 ## Next Step
 
-The follow-up managed network project moves the ER605 into the live network path, makes the managed switch the core switch, and places the Deco mesh into AP mode.
+The follow-up managed network project completed the router and switch
+cutovers and moved Deco into AP mode. The later UniFi refresh replaced
+the ER605 and Omada-managed switch.
 
 VLAN segmentation is deferred to the separate managed network project.
 

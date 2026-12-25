@@ -1,5 +1,9 @@
 # Phase 5.5 Validation: Tailscale Subnet Router
 
+> **Historical phase record.** Omada was a historical validation target and is now retired.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
+
 ## Local VM Validation
 
 Commands used:
@@ -9,7 +13,7 @@ hostname
 ip -br addr
 ip route
 ping -c 4 192.0.2.1
-ping -c 4 192.0.2.20
+ping -c 4 192.0.2.10
 ping -c 4 1.1.1.1
 getent hosts tailscale.com
 ~~~
@@ -50,7 +54,7 @@ Commands used:
 
 ~~~bash
 ping -c 4 192.0.2.1
-ping -c 4 192.0.2.20
+ping -c 4 192.0.2.10
 ping -c 4 192.0.2.60
 ping -c 4 192.0.2.61
 ping -c 4 192.0.2.80
@@ -63,7 +67,7 @@ Validated targets:
 | Address | Service |
 |---|---|
 | `192.0.2.1` | Gateway |
-| `192.0.2.20` | Pi-hole HA DNS VIP |
+| `192.0.2.10` | Pi-hole HA DNS VIP |
 | `192.0.2.60` | dns-primary |
 | `192.0.2.61` | dns-secondary |
 | `192.0.2.80` | Proxmox |
@@ -78,7 +82,7 @@ Validated remote LAN access:
 
 | Service | Address |
 |---|---|
-| Pi-hole | `http://192.0.2.20/admin` |
+| Pi-hole | `http://192.0.2.10/admin` |
 | Proxmox | `https://192.0.2.80:8006` |
 | Grafana | `http://192.0.2.81:3000` |
 | Omada Controller | `https://192.0.2.10` |

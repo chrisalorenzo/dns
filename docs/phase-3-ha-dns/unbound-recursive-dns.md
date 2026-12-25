@@ -1,4 +1,9 @@
-# DNS Recursion with Unbound 🌐
+# DNS Recursion with Unbound
+
+> **Superseded procedure.** Retained as the Phase 3 record, superseded by
+> [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Gravity Sync was replaced by Nebula Sync. These steps and failure tests
+> must not be run against current infrastructure.
 
 ---
 
@@ -17,8 +22,7 @@
 
 ---
 
-
-## 📖 Overview
+## Overview
 
 This document explains how **Unbound** was added to the HA Pi-hole environment to provide **local recursive DNS resolution** on both nodes.
 
@@ -26,7 +30,7 @@ Instead of forwarding DNS requests to a third-party public resolver, each Pi-hol
 
 ---
 
-## 🎯 Purpose
+## Purpose
 
 The purpose of adding Unbound was to:
 
@@ -37,7 +41,7 @@ The purpose of adding Unbound was to:
 
 ---
 
-## 🧱 Design Decision
+## Design Decision
 
 Unbound was installed on:
 
@@ -56,7 +60,7 @@ This design was chosen because it avoids introducing a new shared dependency bet
 
 ---
 
-## 🧭 DNS Flow with Unbound
+## DNS Flow with Unbound
 
 ```text
 Client
@@ -86,7 +90,7 @@ DNS recursion continues
 
 ---
 
-## ✅ What Was Implemented
+## What Was Implemented
 
 The following work was completed on both Pi-hole nodes:
 
@@ -102,7 +106,7 @@ The following work was completed on both Pi-hole nodes:
 
 ---
 
-## 🧪 Validation Performed
+## Validation Performed
 
 Unbound was validated in multiple ways.
 
@@ -142,7 +146,7 @@ These checks confirmed:
 
 ---
 
-## 📸 Suggested Screenshots
+## Suggested Screenshots
 
 Useful screenshots for this document include:
 
@@ -164,7 +168,7 @@ Example image references:
 
 ---
 
-## 🧠 Why This Design Matters
+## Why This Design Matters
 
 Adding Unbound improved the design of the environment in several ways:
 
@@ -175,7 +179,7 @@ Adding Unbound improved the design of the environment in several ways:
 
 ---
 
-## 🧠 Lessons Learned
+## Lessons Learned
 
 - recursive DNS should be treated as part of the core service layer
 - each HA node should have its own resolver dependency locally
@@ -184,7 +188,7 @@ Adding Unbound improved the design of the environment in several ways:
 
 ---
 
-## 🏁 Outcome
+## Outcome
 
 After Unbound was added and tested, the HA DNS stack included:
 

@@ -5,20 +5,26 @@
 Screenshot folder:
 
 ~~~text
-screenshots/phase-6.5/
+screenshots-redacted/phase-6.5/
 ~~~
 
 Existing RustDesk screenshots remain part of this phase.
 
 ## Docker Management / Portainer Screenshots
 
-Screenshot folder:
+The directory and the 15 entries below are not tracked. This is an
+uncollected evidence checklist, not an existing screenshot collection.
+The [written deployment record](docker-management-portainer.md) reports
+completion; screenshots do not independently establish it.
+
+Intended screenshot folder:
 
 ~~~text
 screenshots/phase-6.5/docker-management-portainer/
 ~~~
 
-Role labels replace filenames that contain machine identifiers. Existing images are unchanged.
+Role labels describe intended evidence. No Portainer image collection
+exists at this path.
 
 | File or evidence label | Description |
 |---|---|

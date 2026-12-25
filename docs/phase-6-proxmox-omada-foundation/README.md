@@ -1,4 +1,8 @@
-# Phase 6: Proxmox, Omada & Docker Monitoring Foundation 🧱
+# Phase 6: Proxmox, Omada & Docker Monitoring Foundation
+
+> **Historical phase record.** The Omada controller was deployed in Phase 6 and is now retired.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ![status](https://img.shields.io/badge/status-complete-brightgreen)
 ![platform](https://img.shields.io/badge/platform-Proxmox-orange)
@@ -33,7 +37,7 @@ The monitoring stack was moved away from the gaming PC and into a Proxmox-hosted
 
 ```text
 Proxmox Host - 192.0.2.80
-├── Omada Controller LXC - 192.0.2.10
+├── Omada Controller LXC - 192.0.2.30
 └── Docker Monitoring VM - 192.0.2.81
     ├── Grafana
     ├── Prometheus
@@ -45,13 +49,13 @@ Proxmox Host - 192.0.2.80
 
 ---
 
-## Current IP Plan
+## Historical Phase 6 IP Plan
 
 | Device / Service | IP Address | Purpose |
 |---|---:|---|
 | Gateway / existing LAN | `192.0.2.1` | Default gateway at this project stage |
-| Omada Controller LXC | `192.0.2.10` | Omada software controller |
-| Pi-hole VIP | `192.0.2.20` | HA DNS endpoint |
+| Omada Controller LXC | `192.0.2.30` | Omada software controller |
+| Pi-hole VIP | `192.0.2.10` | HA DNS endpoint |
 | dns-primary | `192.0.2.60` | Pi-hole / Unbound node 1 |
 | dns-secondary | `192.0.2.61` | Pi-hole / Unbound node 2 |
 | Proxmox Host | `192.0.2.80` | Virtualization host |

@@ -1,4 +1,8 @@
-# Phase 3: High Availability DNS 🛡️
+# Phase 3: High Availability DNS
+
+> **Historical phase record.** Gravity Sync was used in Phase 3 and has been replaced by Nebula Sync.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ![status](https://img.shields.io/badge/status-complete-brightgreen)
 ![scope](https://img.shields.io/badge/scope-HA%20DNS-blue)
@@ -22,7 +26,7 @@ The result was a more resilient DNS layer that allowed clients to continue using
 |---|---|
 | High availability | Dual Pi-hole nodes with a shared VIP |
 | Failover | Keepalived moves DNS service between nodes |
-| Replication | Gravity Sync keeps Pi-hole configuration aligned |
+| Replication | Gravity Sync kept Pi-hole configuration aligned during Phase 3; Nebula Sync replaced it |
 | Recursive DNS | Unbound runs locally on both DNS nodes |
 | Validation | DNS stayed available during failover testing |
 
@@ -33,7 +37,7 @@ The result was a more resilient DNS layer that allowed clients to continue using
 ```text
 Clients
   ↓
-HA DNS VIP - 192.0.2.20
+HA DNS VIP - 192.0.2.10
   ↓
 dns-primary / dns-secondary
   ↓

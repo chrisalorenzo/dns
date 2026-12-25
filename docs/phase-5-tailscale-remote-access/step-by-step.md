@@ -1,4 +1,10 @@
-# Phase 5: Step-by-Step Guide 🛠️
+# Phase 5: Step-by-Step Guide
+
+> **Superseded procedure.** This is the historical implementation record.
+> It is superseded by the [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Current network work is documented in [netlab](https://github.com/stayZ3RO/netlab).
+> These steps must not be run against current infrastructure. Addresses are
+> documentation examples, not live connection details.
 
 ---
 
@@ -14,8 +20,7 @@
 
 ---
 
-
-## 📖 Purpose
+## Purpose
 
 This guide documents the implementation of secure remote access for the homelab using Tailscale.
 
@@ -28,7 +33,7 @@ Phase 5 builds on the completed HA DNS and monitoring stack and adds:
 
 ---
 
-## ✅ Prerequisites
+## Prerequisites
 
 Before starting Phase 5, the following were already complete:
 
@@ -41,7 +46,7 @@ Before starting Phase 5, the following were already complete:
 
 ---
 
-## 1. Create the Tailscale Tailnet 🌐
+## 1. Create the Tailscale Tailnet
 
 Tailscale was selected as the Phase 5 remote access platform.
 
@@ -64,7 +69,7 @@ Tailscale was selected as the Phase 5 remote access platform.
 
 ---
 
-## 2. Add the Windows Desktop 💻
+## 2. Add the Windows Desktop
 
 The Windows desktop was added to the tailnet first.
 
@@ -83,7 +88,7 @@ The Windows desktop was added to the tailnet first.
 
 ---
 
-## 3. Add the Second Windows Admin Device 🖥️
+## 3. Add the Second Windows Admin Device
 
 A second Windows device was added as another admin endpoint.
 
@@ -102,7 +107,7 @@ A second Windows device was added as another admin endpoint.
 
 ---
 
-## 4. Install Tailscale on dns-primary 📡
+## 4. Install Tailscale on dns-primary
 
 Tailscale was installed on `dns-primary`.
 
@@ -129,15 +134,15 @@ hostname
 - `dns-primary` appeared in `tailscale status`
 - `dns-primary` appeared in the admin console
 
-[Tailscale installation started on dns-primary](../../screenshots-redacted/phase-5/)
+[Tailscale installation started on dns-primary](../../screenshots-redacted/phase-5/05-dns-primary-tailscale-install-started.png)
 
-[dns-primary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/)
+[dns-primary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/06-dns-primary-tailscale-authenticated-status.png)
 
-[dns-primary visible in Tailscale admin console](../../screenshots-redacted/phase-5/)
+[dns-primary visible in Tailscale admin console](../../screenshots-redacted/phase-5/07-dns-primary-visible-in-admin-console.png)
 
 ---
 
-## 5. Install Tailscale on dns-secondary 📡
+## 5. Install Tailscale on dns-secondary
 
 The same Tailscale process was repeated on `dns-secondary`.
 
@@ -164,13 +169,13 @@ hostname
 - `dns-secondary` appeared in `tailscale status`
 - `dns-secondary` appeared in the admin console
 
-[Tailscale installation and authentication on dns-secondary](../../screenshots-redacted/phase-5/)
+[Tailscale installation and authentication on dns-secondary](../../screenshots-redacted/phase-5/08-dns-secondary-tailscale-install-authenticated.png)
 
-[dns-secondary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/)
+[dns-secondary authenticated and visible in Tailscale status](../../screenshots-redacted/phase-5/09-dns-secondary-tailscale-status.png)
 
 ---
 
-## 6. Confirm All Core Devices in the Tailnet ✅
+## 6. Confirm All Core Devices in the Tailnet
 
 After both Raspberry Pi nodes were added, the Tailscale admin console showed the core devices in the tailnet.
 
@@ -191,7 +196,7 @@ After both Raspberry Pi nodes were added, the Tailscale admin console showed the
 
 ---
 
-## 7. Enable Tailscale SSH on Both Pi Nodes 🔐
+## 7. Enable Tailscale SSH on Both Pi Nodes
 
 Tailscale SSH was enabled on both Raspberry Pi nodes.
 
@@ -215,13 +220,13 @@ sudo tailscale set --ssh
 - command completed successfully on `dns-secondary`
 - both nodes were prepared for SSH access through the tailnet
 
-[Tailscale SSH enabled on dns-primary](../../screenshots-redacted/phase-5/)
+[Tailscale SSH enabled on dns-primary](../../screenshots-redacted/phase-5/11-dns-primary-tailscale-ssh-enabled.png)
 
-[Tailscale SSH enabled on dns-secondary](../../screenshots-redacted/phase-5/)
+[Tailscale SSH enabled on dns-secondary](../../screenshots-redacted/phase-5/12-dns-secondary-tailscale-ssh-enabled.png)
 
 ---
 
-## 8. Confirm SSH Service on Both Pi Nodes 🧪
+## 8. Confirm SSH Service on Both Pi Nodes
 
 The local SSH service was checked on both Raspberry Pi nodes.
 
@@ -238,13 +243,13 @@ sudo systemctl status ssh
 - SSH service was enabled on `dns-secondary`
 - SSH service was active and running on `dns-secondary`
 
-[SSH service active on dns-primary](../../screenshots-redacted/phase-5/)
+[SSH service active on dns-primary](../../screenshots-redacted/phase-5/13-dns-primary-ssh-service-active.png)
 
-[SSH service active on dns-secondary](../../screenshots-redacted/phase-5/)
+[SSH service active on dns-secondary](../../screenshots-redacted/phase-5/14-dns-secondary-ssh-service-active.png)
 
 ---
 
-## 9. Test Tailnet Connectivity from the Admin Device 📡
+## 9. Test Tailnet Connectivity from the Admin Device
 
 Basic connectivity was tested from the admin endpoint.
 
@@ -265,7 +270,7 @@ The cleaner approach was to use the Windows Tailscale client as the authenticate
 
 ---
 
-## 10. Validate Remote Administration Model 📶
+## 10. Validate Remote Administration Model
 
 The final validation confirmed that remote administration could be performed through the private Tailscale path instead of public SSH exposure.
 
@@ -279,7 +284,7 @@ The final validation confirmed that remote administration could be performed thr
 
 ---
 
-## 🏁 Result
+## Result
 
 Phase 5 completed the secure remote access layer for the homelab by adding:
 
