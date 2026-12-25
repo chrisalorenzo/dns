@@ -36,7 +36,7 @@ Instead of installing Tailscale directly on every internal service, a lightweigh
 | Proxmox | `192.0.2.80` | Virtualization host |
 | `metrics-host` | `192.0.2.81` | Grafana / Prometheus stack |
 | RustDesk VM | `192.0.2.83` | Self-hosted remote access server |
-| Omada Controller | `192.0.2.10` | Historical validation target, now retired |
+| Omada Controller | `192.0.2.30` | Historical validation target, now retired |
 
 ## Architecture
 
@@ -58,7 +58,7 @@ Home LAN
         +--> Pi-hole VIP      192.0.2.10
         +--> Proxmox          192.0.2.80
         +--> Grafana          192.0.2.81:3000
-        +--> Omada Controller 192.0.2.10
+        +--> Omada Controller 192.0.2.30
         +--> RustDesk VM      192.0.2.83
 ~~~
 

@@ -63,7 +63,7 @@ Not included:
 | Pi-hole VIP | `http://192.0.2.10/admin` |
 | Proxmox | `https://192.0.2.80:8006` |
 | Grafana | `http://192.0.2.81:3000` |
-| Omada Controller, now retired | `https://192.0.2.10` |
+| Omada Controller, now retired | `https://192.0.2.30` |
 | RustDesk Server | `192.0.2.83` |
 
 ## Outcome

@@ -8,7 +8,7 @@
 
 ```text
 Proxmox Host - 192.0.2.80
-├── Omada Controller LXC - 192.0.2.10
+├── Omada Controller LXC - 192.0.2.30
 └── Docker Monitoring VM - 192.0.2.81
     ├── Grafana
     ├── Prometheus

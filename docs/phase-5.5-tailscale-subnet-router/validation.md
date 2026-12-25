@@ -85,7 +85,7 @@ Validated remote LAN access:
 | Pi-hole | `http://192.0.2.10/admin` |
 | Proxmox | `https://192.0.2.80:8006` |
 | Grafana | `http://192.0.2.81:3000` |
-| Omada Controller | `https://192.0.2.10` |
+| Omada Controller | `https://192.0.2.30` |
 | RustDesk VM | `192.0.2.83` |
 
 ## RustDesk Validation
