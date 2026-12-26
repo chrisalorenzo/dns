@@ -6,7 +6,8 @@ internal machine aliases. Lists image files that need a human to look at them
 (a scanner cannot read a screenshot). Known false positives go in
 .public-safety-allow, one exact match per line ("path:value" or just "value").
 
-Usage: scripts/check-public-safety.py [--images-since GIT_REF]
+Usage: python3 scripts/check-public-safety.py
+No arguments are parsed. The image-review count covers all tracked images.
 Exit 0 = clean, 1 = findings.
 """
 import ipaddress, re, subprocess, sys

@@ -17,7 +17,7 @@
           "values": "1x5"
         },
         {
-          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.20:53\"}",
+          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.10:53\"}",
           "values": "1x5"
         },
         {
@@ -67,7 +67,7 @@
           "values": "0x5"
         },
         {
-          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.20:53\"}",
+          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.10:53\"}",
           "values": "1x5"
         },
         {
@@ -117,7 +117,7 @@
           "values": "1x5"
         },
         {
-          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.20:53\"}",
+          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.10:53\"}",
           "values": "1x5"
         },
         {
@@ -147,7 +147,7 @@
       "interval": "1m",
       "input_series": [
         {
-          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.20:53\"}",
+          "series": "probe_success{job=\"dns_vip\",instance=\"192.0.2.10:53\"}",
           "values": "1x5"
         },
         {

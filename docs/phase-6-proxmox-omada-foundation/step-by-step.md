@@ -1,4 +1,10 @@
-# Phase 6 Step-by-Step: Proxmox, Omada & Docker Monitoring Foundation 🧱
+# Phase 6 Step-by-Step: Proxmox, Omada & Docker Monitoring Foundation
+
+> **Superseded procedure.** This is the historical implementation record.
+> It is superseded by the [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Current network work is documented in [netlab](https://github.com/stayZ3RO/netlab).
+> These steps must not be run against current infrastructure. Addresses are
+> documentation examples, not live connection details.
 
 ## Step 1: Deploy Proxmox
 
@@ -24,12 +30,12 @@ Validated active VM/LXC storage and backup storage.
 
 Created an LXC container for Omada Controller.
 
-- Controller IP: `192.0.2.10`
-- URL: `https://192.0.2.10:8043`
+- Controller IP: `192.0.2.30`
+- URL: `https://192.0.2.30:8043`
 
 ![Omada LXC package installation](../../screenshots-redacted/phase-6/01-omada-lxc-package-install.jpeg)
 
-[Omada Controller dashboard](../../screenshots/phase-6/)
+[Omada Controller dashboard](../../screenshots/phase-6/04-controller-dashboard.jpeg)
 
 ---
 
@@ -41,7 +47,7 @@ Configured the ER605 for the existing LAN plan.
 |---|---|
 | LAN IP | `192.0.2.1` |
 | DHCP Range | `192.0.2.100-192.0.2.200` |
-| Primary DNS | `192.0.2.20` |
+| Primary DNS | `192.0.2.10` |
 
 ![ER605 address reservations](../../screenshots-redacted/phase-6/05-er605-address-reservations.jpeg)
 

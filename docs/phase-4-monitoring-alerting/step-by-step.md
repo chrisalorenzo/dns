@@ -1,4 +1,16 @@
-# Phase 4: Step-by-Step Guide 🛠️
+# Phase 4: Step-by-Step Guide
+
+> **Superseded procedure.** This is the historical implementation record.
+> It is superseded by the [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Current network work is documented in [netlab](https://github.com/stayZ3RO/netlab).
+> These steps must not be run against current infrastructure. Addresses are
+> documentation examples, not live connection details.
+
+> **Published example note:** the checked-in baseline receiver is UI-only;
+> opt-in Discord delivery lives in `docker-compose.discord.yml` and
+> `alertmanager.discord.yml` with real secrets kept outside the checkout and
+> guarded by `.gitignore` and `scripts/check-secret-paths.py`. See
+> [configs/phase-4-monitoring-alerting/README.md](../../configs/phase-4-monitoring-alerting/README.md).
 
 ---
 
@@ -16,8 +28,7 @@
 
 ---
 
-
-## 📖 Purpose
+## Purpose
 
 This guide documents the implementation of the monitoring and alerting stack for the HA DNS environment.
 
@@ -32,7 +43,7 @@ Phase 4 builds on the completed HA DNS platform and adds:
 
 ---
 
-## ✅ Prerequisites
+## Prerequisites
 
 Before starting Phase 4, the following were already complete:
 
@@ -47,7 +58,7 @@ Before starting Phase 4, the following were already complete:
 
 ---
 
-## 1. Prepare the Monitoring Host 🖥️
+## 1. Prepare the Monitoring Host
 
 The monitoring stack was deployed on a Docker host used for the lab monitoring services.
 
@@ -68,7 +79,7 @@ The monitoring stack was deployed on a Docker host used for the lab monitoring s
 
 ---
 
-## 2. Create the Monitoring Workspace 📂
+## 2. Create the Monitoring Workspace
 
 A dedicated monitoring workspace was created.
 
@@ -94,7 +105,7 @@ A dedicated monitoring workspace was created.
 
 ---
 
-## 3. Create the Docker Compose Stack 🐳
+## 3. Create the Docker Compose Stack
 
 The monitoring stack was defined in `docker-compose.yml`.
 
@@ -122,7 +133,7 @@ The monitoring stack was defined in `docker-compose.yml`.
 
 ---
 
-## 4. Configure Prometheus 📡
+## 4. Configure Prometheus
 
 Prometheus was configured to scrape both host metrics and DNS probe targets.
 
@@ -133,7 +144,7 @@ Prometheus was configured to scrape both host metrics and DNS probe targets.
 - Blackbox Exporter
 - `dns-primary` Node Exporter, `192.0.2.60:9100`
 - `dns-secondary` Node Exporter, `192.0.2.61:9100`
-- HA DNS VIP probe, `192.0.2.20:53`
+- HA DNS VIP probe, `192.0.2.10:53`
 - `dns-primary` direct DNS probe, `192.0.2.60:53`
 - `dns-secondary` direct DNS probe, `192.0.2.61:53`
 
@@ -148,7 +159,7 @@ Prometheus was configured to scrape both host metrics and DNS probe targets.
 
 ---
 
-## 5. Configure Blackbox Exporter 🌐
+## 5. Configure Blackbox Exporter
 
 Blackbox Exporter was configured to perform DNS-based probes against the HA DNS service path.
 
@@ -170,7 +181,7 @@ Blackbox Exporter was configured to perform DNS-based probes against the HA DNS 
 
 ---
 
-## 6. Install Node Exporter on dns-primary 📈
+## 6. Install Node Exporter on dns-primary
 
 Node Exporter was installed on `dns-primary` to expose Linux host metrics.
 
@@ -187,13 +198,13 @@ Node Exporter was installed on `dns-primary` to expose Linux host metrics.
 - `systemctl status node_exporter` showed the service as active
 - `curl http://localhost:9100/metrics | head` returned metrics successfully
 
-[dns-primary Node Exporter status](../../screenshots-redacted/phase-4/)
+[dns-primary Node Exporter status](../../screenshots-redacted/phase-4/08-node-exporter-dns-primary-status.png)
 
-[dns-primary Node Exporter metrics](../../screenshots-redacted/phase-4/)
+[dns-primary Node Exporter metrics](../../screenshots-redacted/phase-4/09-node-exporter-dns-primary-metrics.png)
 
 ---
 
-## 7. Install Node Exporter on dns-secondary 📈
+## 7. Install Node Exporter on dns-secondary
 
 The same Node Exporter process was repeated on `dns-secondary`.
 
@@ -202,11 +213,11 @@ The same Node Exporter process was repeated on `dns-secondary`.
 - `systemctl status node_exporter` showed the service as active
 - `curl http://localhost:9100/metrics | head` returned metrics successfully
 
-[dns-secondary Node Exporter status and metrics](../../screenshots-redacted/phase-4/)
+[dns-secondary Node Exporter status and metrics](../../screenshots-redacted/phase-4/10-node-exporter-dns-secondary-status-metrics.png)
 
 ---
 
-## 8. Provision Grafana and Confirm the Data Source 📊
+## 8. Provision Grafana and Confirm the Data Source
 
 Grafana was configured with Prometheus as the default data source.
 
@@ -242,7 +253,7 @@ probe_success
 
 ---
 
-## 9. Build the Dashboards 📋
+## 9. Build the Dashboards
 
 Two dashboards were created.
 
@@ -280,7 +291,7 @@ Panels included:
 
 ---
 
-## 10. Configure Alert Rules 🚨
+## 10. Configure Alert Rules
 
 Prometheus alert rules were added for:
 
@@ -306,7 +317,7 @@ Prometheus alert rules were added for:
 
 ---
 
-## 11. Configure Discord Alert Delivery 🔔
+## 11. Configure Discord Alert Delivery
 
 Discord notifications were configured through Alertmanager using an existing Discord webhook.
 
@@ -328,7 +339,8 @@ homelab-alerts
 2. stored the Discord webhook URL in a local secret file
 3. mounted the secret into the Alertmanager container as read-only
 4. updated `alertmanager.yml` to use `webhook_url_file`
-5. added the secret path to `.gitignore`
+5. excluded secret paths in `.gitignore` (also checked by
+   `scripts/check-secret-paths.py`)
 6. recreated the Alertmanager container so the new volume mount would apply
 7. tested Alertmanager delivery to Discord
 
@@ -378,7 +390,7 @@ docker compose up -d --force-recreate alertmanager
 
 ---
 
-## 12. Validate Alert Lifecycle ✅
+## 12. Validate Alert Lifecycle
 
 A single-node-down test was performed by stopping Node Exporter on `dns-secondary`.
 
@@ -402,7 +414,7 @@ The alert lifecycle behaved as expected from pending → firing → cleared.
 
 ---
 
-## 13. Validate Failover Monitoring 🔁
+## 13. Validate Failover Monitoring
 
 A keepalived failover test was performed to confirm monitoring reflected healthy failover correctly.
 
@@ -437,7 +449,7 @@ Monitoring correctly reflected a healthy failover event without misclassifying i
 
 ---
 
-## 14. Back Up the Monitoring Configuration 💾
+## 14. Back Up the Monitoring Configuration
 
 The monitoring configuration was archived from the monitoring host.
 
@@ -451,7 +463,7 @@ The monitoring configuration was archived from the monitoring host.
 
 ---
 
-## 🏁 Result
+## Result
 
 Phase 4 completed the observability and alerting layer for the HA DNS environment by adding:
 

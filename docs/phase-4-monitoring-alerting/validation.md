@@ -1,4 +1,10 @@
-# Phase 4: Validation 🧪
+# Phase 4: Validation
+
+> **Historical validation record.** These are the recorded Phase 4 results.
+> The [published configuration](../../configs/phase-4-monitoring-alerting/README.md)
+> keeps the baseline UI-only with an opt-in Discord override and tested alert
+> rules. The historical results below do not establish current deployment
+> state; keep real webhook secrets outside the checkout.
 
 ---
 
@@ -16,8 +22,7 @@
 
 ---
 
-
-## 📖 Purpose
+## Purpose
 
 This document captures the validation steps used to confirm that the monitoring and alerting stack works correctly for the HA DNS environment.
 
@@ -32,7 +37,7 @@ The validation process focused on:
 
 ---
 
-## Validation 1: Prometheus Scrape Health 📡
+## Validation 1: Prometheus Scrape Health
 
 ### Queries used
 
@@ -60,7 +65,7 @@ Both Raspberry Pi nodes were successfully scraped through Node Exporter.
 
 ---
 
-## Validation 2: DNS Probe Success 🌐
+## Validation 2: DNS Probe Success
 
 ### Query used
 
@@ -72,7 +77,7 @@ probe_success
 
 Healthy values should be returned for:
 
-- `192.0.2.20:53`
+- `192.0.2.10:53`
 - `192.0.2.60:53`
 - `192.0.2.61:53`
 
@@ -86,7 +91,7 @@ The VIP and both direct DNS node endpoints were successfully probed.
 
 ---
 
-## Validation 3: Dashboard Rendering 📊
+## Validation 3: Dashboard Rendering
 
 ### Validation performed
 
@@ -111,7 +116,7 @@ Passed ✅
 
 ---
 
-## Validation 4: Alert Rule Loading 🚨
+## Validation 4: Alert Rule Loading
 
 ### Validation performed
 
@@ -131,7 +136,7 @@ Passed ✅
 
 ---
 
-## Validation 5: SingleNodeDown Alert Lifecycle 🔁
+## Validation 5: SingleNodeDown Alert Lifecycle
 
 ### Test action
 
@@ -157,7 +162,7 @@ The full pending → firing → cleared lifecycle was observed successfully.
 
 ---
 
-## Validation 6: Discord Alert Delivery 🔔
+## Validation 6: Discord Alert Delivery
 
 ### Validation performed
 
@@ -198,7 +203,7 @@ homelab-alerts
 
 ---
 
-## Validation 7: Failover Monitoring Behavior 🔁
+## Validation 7: Failover Monitoring Behavior
 
 ### Test action
 
@@ -227,7 +232,7 @@ Monitoring correctly reflected healthy failover without misclassifying it as a s
 
 ---
 
-## Validation 8: Dashboard Visibility During Failover 📋
+## Validation 8: Dashboard Visibility During Failover
 
 ### Validation performed
 
@@ -252,7 +257,7 @@ Passed ✅
 
 ---
 
-## Validation 9: Monitoring Configuration Backup 💾
+## Validation 9: Monitoring Configuration Backup
 
 ### Validation performed
 
@@ -272,7 +277,7 @@ Passed ✅
 
 ---
 
-## 🏁 Conclusion
+## Conclusion
 
 Phase 4 validation confirmed that the environment now has:
 

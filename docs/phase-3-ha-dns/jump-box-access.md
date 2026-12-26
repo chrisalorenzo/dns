@@ -1,4 +1,9 @@
-# Jump Box Access 🔐
+# Jump Box Access
+
+> **Superseded procedure.** Retained as the Phase 3 record, superseded by
+> [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Gravity Sync was replaced by Nebula Sync. These steps and failure tests
+> must not be run against current infrastructure.
 
 ---
 
@@ -17,8 +22,7 @@
 
 ---
 
-
-## 📖 Overview
+## Overview
 
 This document explains how administrative SSH access was structured for the HA DNS environment.
 
@@ -26,7 +30,7 @@ The goal of this approach was to improve administrative consistency and reduce t
 
 ---
 
-## 🎯 Purpose
+## Purpose
 
 The jump box and SSH trust workflow provides:
 
@@ -38,7 +42,7 @@ The jump box and SSH trust workflow provides:
 
 ---
 
-## 🧱 Role in the HA DNS Environment
+## Role in the HA DNS Environment
 
 In this project, the access workflow supports administration of:
 
@@ -53,7 +57,7 @@ Rather than treating each node as a separate manual access target, this workflow
 
 ---
 
-## 🧭 Access Flow
+## Access Flow
 
 ```text
 Admin Device
@@ -69,7 +73,7 @@ Internal Pi-hole Nodes
 
 ---
 
-## ✅ What Was Implemented
+## What Was Implemented
 
 The access workflow included:
 
@@ -81,20 +85,20 @@ The access workflow included:
 
 ---
 
-## 🔑 Why This Matters
+## Why This Matters
 
 Using a cleaner SSH workflow improves the structure of the project because it:
 
 - centralizes administration
 - keeps SSH workflows more consistent
 - supports repeatable maintenance tasks
-- allows Gravity Sync to replicate configuration reliably
+- allowed Gravity Sync to replicate configuration during Phase 3
 - fits naturally with future remote access hardening
 - prepares the lab for later segmentation and admin network design
 
 ---
 
-## 🛠️ Administrative Workflow
+## Administrative Workflow
 
 A typical workflow looks like this:
 
@@ -106,7 +110,7 @@ A typical workflow looks like this:
 
 ---
 
-## 🧪 Validation
+## Validation
 
 Administrative access was considered successful after confirming:
 
@@ -118,7 +122,7 @@ Administrative access was considered successful after confirming:
 
 ---
 
-## 📸 Validation Screenshots
+## Validation Screenshots
 
 The screenshots below confirm the SSH trust workflow used during Phase 3.
 
@@ -130,16 +134,18 @@ The screenshots below confirm the SSH trust workflow used during Phase 3.
 
 ---
 
-## 🧠 Lessons Learned
+## Lessons Learned
 
 - centralizing administration makes node management cleaner
 - SSH key-based authentication simplifies repeatable workflows
-- Gravity Sync depends on reliable SSH trust between nodes
+- the historical Gravity Sync deployment depended on reliable SSH trust between nodes
 - access design should be treated as part of infrastructure design, not just convenience
 - this model lays a good foundation for later remote access hardening
 
 ---
 
-## 🚀 Next Step
+## Next Step
 
-This access workflow supports the HA DNS layer now and will fit naturally into later remote access and segmentation phases.
+This was the Phase 3 access workflow. [Remote access](../phase-5-tailscale-remote-access/)
+and [subnet routing](../phase-5.5-tailscale-subnet-router/) were completed later.
+Use the current status record for the service state.

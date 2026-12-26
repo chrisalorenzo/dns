@@ -1,4 +1,4 @@
-# Lessons Learned 🧠
+# Lessons Learned
 
 ![Status](https://img.shields.io/badge/status-complete-brightgreen)
 ![Focus](https://img.shields.io/badge/focus-network%20infrastructure-blue)
@@ -239,7 +239,9 @@ It demonstrated:
 - Self-hosted services
 - Documentation discipline
 
-The next logical step is a separate segmentation project focused on managed routing, switching, VLANs, and firewall policy.
+The follow-up is tracked in [netlab](https://github.com/stayZ3RO/netlab).
+Managed routing and switching cutovers are complete. Phase 2 VLAN
+segmentation and zone-based firewall work is in progress there.
 
 ---
 

@@ -1,4 +1,9 @@
-# Phase 4: Alerting 🚨
+# Phase 4: Alerting
+
+> **Historical Phase 4 record.** Commands and snippets below record the
+> original deployment. See the [published monitoring configs](../../configs/phase-4-monitoring-alerting/README.md)
+> for the current sanitized baseline (UI-only) and opt-in Discord override
+> with tested alert rules.
 
 ---
 
@@ -16,8 +21,7 @@
 
 ---
 
-
-## 📖 Overview
+## Overview
 
 This document describes the alerting logic used during Phase 4.
 
@@ -31,7 +35,7 @@ The main goal was to build alerts that are:
 
 ---
 
-## 🎯 Alerting Philosophy
+## Alerting Philosophy
 
 The alerting model used in this phase was based on a simple principle:
 
@@ -64,7 +68,7 @@ Used for failover visibility or conditions that indicate HA worked but redundanc
 
 ---
 
-## Alert Rules Used
+## Recorded Alert Design and Published Rule Coverage
 
 ### VIPDNSDown
 
@@ -102,7 +106,9 @@ DNS may still be available, but redundancy is degraded.
 
 **Purpose**
 
-Detect when both monitored Raspberry Pi nodes are unreachable.
+Detect when both monitored Raspberry Pi nodes are unreachable. The published
+`alert.rules.yml` counts failed targets (`count(up{job="node"} == 0) >= 2`)
+and is verified by `tests/both-nodes-down.yml`.
 
 **Type**
 
@@ -134,7 +140,9 @@ This helps identify DNS degradation before a full failure occurs.
 
 **Purpose**
 
-Detect when direct probing of one Pi-hole DNS endpoint fails.
+Detect when direct probing of one Pi-hole DNS endpoint fails. The published
+`alert.rules.yml` implements `DNSNodeProbeFailed` and is verified by
+`tests/dns-node-probe.yml`.
 
 **Type**
 
@@ -146,7 +154,7 @@ This helps identify problems on a specific node even if the VIP still appears he
 
 ---
 
-## Why `for:` Durations Were Used ⏱️
+## Why `for:` Durations Were Used ⏱
 
 Each alert rule used a `for:` duration so alerts would not fire immediately on a brief scrape issue or transient network blip.
 
@@ -161,11 +169,11 @@ This made the alert set cleaner and reduced flapping.
 
 ---
 
-## Alertmanager Routing 🔔
+## Alertmanager Routing
 
 Alertmanager was configured to route Prometheus alerts to Discord.
 
-The alert path is:
+The historical alert path was:
 
 ```text
 Prometheus alert.rules.yml
@@ -181,7 +189,7 @@ homelab-alerts
 
 The receiver name inside Alertmanager does not need to match the Discord server name. It only needs to match the route configuration.
 
-Example:
+Receiver-name excerpt from the historical setup, not a complete receiver:
 
 ```yaml
 route:
@@ -193,11 +201,17 @@ receivers:
 
 The Discord server/channel destination is controlled by the webhook URL.
 
+The checked-in `alertmanager.yml` instead has only an empty `local-ui`
+receiver. It sends no notifications. The checked-in Compose file also has
+no webhook mount. The historical receiver and mount below require separate
+configuration and validation; copying this baseline does not enable Discord.
+
 ---
 
-## Discord Webhook Secret Handling 🔐
+## Discord Webhook Secret Handling
 
-The Discord webhook URL is stored locally on the monitoring host.
+The historical deployment stored the Discord webhook URL locally on the
+monitoring host. Keep real secrets outside the repository checkout.
 
 ### Host path
 
@@ -225,18 +239,15 @@ discord_configs:
     send_resolved: true
 ```
 
-The secret file is excluded from Git using `.gitignore`.
-
-```gitignore
-# Alertmanager secrets
-alertmanager/secrets/
-*.secret
-.env
-```
+> **Secret path note:** keep real webhook files outside the checkout in a
+> private directory. The repository's `.gitignore` and
+> `scripts/check-secret-paths.py` guard against committing
+> `alertmanager/secrets/` or `*.secret` files; see the opt-in Discord setup
+> in [configs/phase-4-monitoring-alerting/README.md](../../configs/phase-4-monitoring-alerting/README.md).
 
 ---
 
-## Discord Alert Delivery Validation ✅
+## Discord Alert Delivery Validation
 
 Discord alert delivery was validated by sending a manual test alert directly to Alertmanager.
 
@@ -248,7 +259,9 @@ This confirmed:
 - Alertmanager could send the firing alert to Discord
 - resolved alert delivery was enabled with `send_resolved: true`
 
-A key troubleshooting step was recreating the Alertmanager container after adding the new secret mount:
+A key historical troubleshooting step was recreating the Alertmanager
+container after adding the new secret mount. This command must not be run
+against the current deployment from this record:
 
 ```bash
 docker compose up -d --force-recreate alertmanager
@@ -282,7 +295,7 @@ This confirmed:
 
 ---
 
-## Failover Alert Behavior 🔁
+## Failover Alert Behavior
 
 A keepalived failover test was performed during Phase 4 to confirm that monitoring correctly understood a healthy failover.
 
@@ -308,7 +321,7 @@ That distinction is one of the most important outcomes of Phase 4.
 
 ---
 
-## Active Alerts in Grafana 📋
+## Active Alerts in Grafana
 
 The **DNS & Failover** dashboard includes an **Active Alerts** panel so currently pending or firing alerts can be seen directly from the operational dashboard.
 
@@ -330,7 +343,7 @@ Later improvements could include:
 
 ---
 
-## 🏁 Result
+## Result
 
 The Phase 4 alerting implementation successfully delivered:
 

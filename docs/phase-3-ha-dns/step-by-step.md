@@ -1,4 +1,10 @@
-# Phase 3: Step-by-Step Guide 🛠️
+# Phase 3: Step-by-Step Guide
+
+> **Superseded procedure.** This is the historical implementation record.
+> It is superseded by the [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Current network work is documented in [netlab](https://github.com/stayZ3RO/netlab).
+> These steps must not be run against current infrastructure. Addresses are
+> documentation examples, not live connection details.
 
 ---
 
@@ -17,8 +23,7 @@
 
 ---
 
-
-## 📖 Purpose
+## Purpose
 
 This guide documents the implementation of the **high-availability DNS layer** for the home network lab.
 
@@ -31,7 +36,7 @@ Phase 3 builds on the single-node Pi-hole deployment from Phase 2 and adds:
 
 ---
 
-## ✅ Prerequisites
+## Prerequisites
 
 Before starting Phase 3, the following were already complete:
 
@@ -43,7 +48,7 @@ Before starting Phase 3, the following were already complete:
 
 ---
 
-## 1. Add the Secondary Raspberry Pi 🖥️
+## 1. Add the Secondary Raspberry Pi
 
 The first step was adding a second Raspberry Pi to the network so DNS would no longer depend on a single node.
 
@@ -68,7 +73,7 @@ The first step was adding a second Raspberry Pi to the network so DNS would no l
 
 ---
 
-## 2. Configure SSH Trust for Node Synchronization 🔑
+## 2. Configure SSH Trust for Node Synchronization
 
 Before Gravity Sync could replicate configuration between the nodes, SSH trust had to be configured.
 
@@ -93,7 +98,7 @@ Before Gravity Sync could replicate configuration between the nodes, SSH trust h
 
 ---
 
-## 3. Configure Gravity Sync 🔄
+## 3. Configure Gravity Sync
 
 Gravity Sync was added so both Pi-hole nodes would stay aligned.
 
@@ -119,7 +124,7 @@ Gravity Sync was added so both Pi-hole nodes would stay aligned.
 
 ---
 
-## 4. Configure keepalived and the VIP ⚖️
+## 4. Configure keepalived and the VIP
 
 keepalived was used to provide a floating Virtual IP for client DNS.
 
@@ -145,7 +150,7 @@ keepalived was used to provide a floating Virtual IP for client DNS.
 
 ---
 
-## 5. Validate VIP Failover 🔁
+## 5. Validate VIP Failover
 
 Failover was tested to confirm that the secondary node could take over DNS service.
 
@@ -176,7 +181,7 @@ Failover was tested to confirm that the secondary node could take over DNS servi
 
 ---
 
-## 6. Install and Validate Unbound on dns-primary 🌐
+## 6. Install and Validate Unbound on dns-primary
 
 Unbound was installed on the primary Pi-hole node to provide local recursive DNS resolution.
 
@@ -206,7 +211,7 @@ Unbound was installed on the primary Pi-hole node to provide local recursive DNS
 
 ---
 
-## 7. Point dns-primary Pi-hole to Local Unbound 🔗
+## 7. Point dns-primary Pi-hole to Local Unbound
 
 Pi-hole on dns-primary was updated to use the local Unbound resolver.
 
@@ -237,7 +242,7 @@ Pi-hole on dns-primary was updated to use the local Unbound resolver.
 
 ---
 
-## 8. Install and Validate Unbound on dns-secondary 🌐
+## 8. Install and Validate Unbound on dns-secondary
 
 The same Unbound configuration process was repeated on the secondary node.
 
@@ -267,7 +272,7 @@ The same Unbound configuration process was repeated on the secondary node.
 
 ---
 
-## 9. Confirm Configuration Consistency Between Nodes 🔄
+## 9. Confirm Configuration Consistency Between Nodes
 
 After both nodes were updated, the configuration was checked again to confirm both Pi-hole nodes stayed aligned.
 
@@ -290,7 +295,7 @@ After both nodes were updated, the configuration was checked again to confirm bo
 
 ---
 
-## 10. Validate DNS Through the VIP 📡
+## 10. Validate DNS Through the VIP
 
 The next step was validating the end-to-end DNS path through the shared VIP.
 
@@ -315,7 +320,7 @@ The next step was validating the end-to-end DNS path through the shared VIP.
 
 ---
 
-## 11. Validate Failover with Recursive DNS 🧪
+## 11. Validate Failover with Recursive DNS
 
 After Unbound was configured on both nodes, failover testing was repeated.
 
@@ -347,7 +352,7 @@ After Unbound was configured on both nodes, failover testing was repeated.
 
 ---
 
-## ✅ Final Validation Checklist
+## Final Validation Checklist
 
 - [x] secondary Pi added to the network
 - [x] Pi-hole installed on both nodes
@@ -365,7 +370,7 @@ After Unbound was configured on both nodes, failover testing was repeated.
 
 ---
 
-## 🏁 Result
+## Result
 
 Phase 3 completed the HA DNS layer by adding:
 

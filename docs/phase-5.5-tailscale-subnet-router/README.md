@@ -1,4 +1,8 @@
-# Phase 5.5: Tailscale Subnet Router & Remote LAN Access 🔐
+# Phase 5.5: Tailscale Subnet Router & Remote LAN Access
+
+> **Historical phase record.** Omada was a historical validation target and is now retired.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ![status](https://img.shields.io/badge/status-complete-brightgreen)
 ![scope](https://img.shields.io/badge/scope-remote_access-blue)
@@ -23,16 +27,16 @@ Instead of installing Tailscale directly on every internal service, a lightweigh
 | Validation | Remote access to Pi-hole, Proxmox, Grafana, Omada, and RustDesk |
 | Documentation | Screenshot checklist, validation checks, and Project 2 notes |
 
-## Final Design
+## Historical Phase 5.5 Design
 
 | Device / Service | IP Address | Purpose |
 |---|---:|---|
 | `subnet-router` | `192.0.2.84` | Advertises LAN subnet into Tailscale |
-| Pi-hole VIP | `192.0.2.20` | HA DNS entry point |
+| Pi-hole VIP | `192.0.2.10` | HA DNS entry point |
 | Proxmox | `192.0.2.80` | Virtualization host |
 | `metrics-host` | `192.0.2.81` | Grafana / Prometheus stack |
 | RustDesk VM | `192.0.2.83` | Self-hosted remote access server |
-| Omada Controller | `192.0.2.10` | Network controller |
+| Omada Controller | `192.0.2.30` | Historical validation target, now retired |
 
 ## Architecture
 
@@ -51,10 +55,10 @@ subnet-router VM
 Home LAN
 192.0.2.0/24
         |
-        +--> Pi-hole VIP      192.0.2.20
+        +--> Pi-hole VIP      192.0.2.10
         +--> Proxmox          192.0.2.80
         +--> Grafana          192.0.2.81:3000
-        +--> Omada Controller 192.0.2.10
+        +--> Omada Controller 192.0.2.30
         +--> RustDesk VM      192.0.2.83
 ~~~
 
@@ -101,6 +105,8 @@ The files below are checklist entries, not tracked screenshot evidence. See the 
 
 ## Outcome
 
-Trusted Tailscale devices can now access core lab services remotely using normal LAN IP addresses without exposing SSH, Proxmox, Grafana, Omada, RustDesk, or Pi-hole directly to the internet.
+During Phase 5.5, trusted Tailscale devices reached the listed services by
+LAN address without public forwarding. Omada was one of those historical
+targets; it is retired and is not a current access target.
 
 This keeps Project 1 aligned with the original security goal: private infrastructure access without public port forwarding.

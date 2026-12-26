@@ -1,4 +1,4 @@
-# Phase 4 Monitoring Configs 📁
+# Phase 4 Monitoring Configs
 
 This folder contains sanitized configuration files used for Phase 4 monitoring and alerting.
 
@@ -23,7 +23,7 @@ Grafana dashboard exports and dashboard provisioning files are not included in t
 
 - `dns-primary`, `192.0.2.60`
 - `dns-secondary`, `192.0.2.61`
-- HA DNS VIP, `192.0.2.20`
+- HA DNS VIP, `192.0.2.10`
 
 ## Optional Discord delivery
 

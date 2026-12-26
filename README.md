@@ -1,4 +1,4 @@
-# Home Network Infrastructure Lab 🚀
+# Home Network Infrastructure Lab
 
 ![status](https://img.shields.io/badge/status-complete-brightgreen)
 ![project](https://img.shields.io/badge/project-Project%201%20Foundation-blue)
@@ -14,7 +14,7 @@ This repository intentionally stops at the **core infrastructure foundation** st
 
 ---
 
-## Quick Links 🔗
+## Quick Links
 
 | Area | Link |
 |---|---|
@@ -30,7 +30,7 @@ This repository intentionally stops at the **core infrastructure foundation** st
 
 ---
 
-## Project Status ✅
+## Project Status
 
 **Status:** Complete / Closed Out
 
@@ -65,7 +65,7 @@ The completed lab provides a documented home infrastructure foundation with high
 
 ---
 
-## Completed Phases 🧭
+## Completed Phases
 
 | Phase | Status | Focus |
 |---|---|---|
@@ -80,7 +80,7 @@ The completed lab provides a documented home infrastructure foundation with high
 | Phase 6.5 | ✅ Complete | RustDesk VM and hardened access. Portainer was the first Docker manager and is no longer current. It has not been removed. |
 ---
 
-## Phase Documentation 📚
+## Phase Documentation
 
 | Phase | Focus | Documentation |
 |---|---|---|
@@ -103,7 +103,7 @@ Both diagrams, their scope and the per-phase text diagrams are listed in [diagra
 
 ---
 
-## Core Tools and Services 🧰
+## Core Tools and Services
 
 | Tool / Service | Purpose |
 |---|---|
@@ -125,7 +125,13 @@ Both diagrams, their scope and the per-phase text diagrams are listed in [diagra
 
 ---
 
-## Validation Highlights 🧪
+## Validation Highlights
+
+These are recorded phase results. The
+[published monitoring example](configs/phase-4-monitoring-alerting/README.md)
+keeps the baseline UI-only with an opt-in Discord override and tested alert
+rules. Backup evidence establishes creation of backups; no backup restore
+result is recorded.
 
 | Validation Area | What Was Confirmed |
 |---|---|
@@ -150,7 +156,37 @@ Run the offline checks before opening a PR:
 bash scripts/check.sh
 ```
 
-Review changed screenshots by eye. Both CI hosts also run a separate gitleaks scan.
+The gate rejects obvious sensitive filenames and empty Markdown, scans
+tracked text for addresses and machine aliases, checks relative file links,
+and requires every phase directory in the README, roadmap and docs index.
+It lists images for human review; it does not inspect their pixels or
+validate service behavior.
+
+Run the two regression suites separately:
+
+```bash
+python3 -m unittest discover -s tests -v
+bash scripts/test-checks.sh
+```
+
+The Python suite exercises the public-safety scanner, including escaped-dot
+IPv4 input. The shell suite clones temporary fixtures and checks rejection
+of empty Markdown, sensitive files, addresses and broken links. Review
+changed screenshots by eye. Both CI hosts also run a separate gitleaks scan.
+
+Maintenance record: on 2026-11-22, scanner extraction and regressions,
+escaped-dot address detection, removal of a retired-address matcher from
+the maturity auditor, shell gate regressions and phase-index coverage
+checks were added. The 2026-11-28 merge integrated that work into main. On
+2026-11-30, two historical SVG diagrams replaced the older raster diagrams.
+These repository checks and documentation changes do not establish a new
+deployment or a backup restore test.
+
+The earlier phase records also include completed
+[Phase 5.5 subnet routing](docs/phase-5.5-tailscale-subnet-router/) and the
+final [Portainer Server and Agent deployment](docs/phase-6.5-rustdesk-remote-access/docker-management-portainer.md),
+introduced in `bfd47a7`. Portainer is no longer current and has not been
+removed. Its screenshot checklist remains uncollected evidence.
 
 ---
 
@@ -169,21 +205,24 @@ The lab covers practical infrastructure engineering across:
 
 ---
 
-## Security Notes 🔐
+## Security Notes
 
 - No public SSH port forwarding is used.
 - Tailscale provides private administrative access.
 - RustDesk is kept LAN-only for this project.
 - Portainer is no longer the current Docker manager. It has not been deleted, and it stays off the public internet.
 - Monitoring services are kept LAN-only.
-- Discord webhook secrets are stored locally and excluded from Git.
+- The historical deployment used a local Discord webhook file. The baseline
+  published example stays UI-only; opt-in Discord delivery uses an external
+  secret directory outside the checkout, and `.gitignore` plus
+  `scripts/check-secret-paths.py` guard against committing webhook paths.
 - Config examples use placeholders where sensitive values would normally exist.
 - Screenshots should be reviewed for public IPs, MAC addresses, serial numbers, QR codes, tokens, webhook URLs, and personal identifiers before sharing externally.
 - Secrets, passwords, tokens, and private keys are not committed.
 
 ---
 
-## What This Project Demonstrates 💼
+## What This Project Demonstrates
 
 - Network architecture planning
 - ISP migration troubleshooting
@@ -201,7 +240,7 @@ The lab covers practical infrastructure engineering across:
 
 ---
 
-## Separate Follow-Up Project ➡️
+## Separate Follow-Up Project
 
 Routing, switching, VLAN, and firewall policy work is out of scope for this repository and is documented separately as a network segmentation project.
 
@@ -209,7 +248,7 @@ That follow-up project covers managed routing and switching (ER605 and Omada at 
 
 ---
 
-## Goal 🎯
+## Goal
 
 Build and document a realistic infrastructure foundation: networking, DNS, high availability, monitoring, alerting, virtualization, secure access, and operational validation.
 

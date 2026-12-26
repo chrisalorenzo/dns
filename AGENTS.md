@@ -20,7 +20,14 @@ Run the offline repository checks with `bash scripts/check.sh`.
 
 ## Directories
 
-`audit/`, `configs/`, `diagrams/`, `docs/`, `screenshots/`, `screenshots-redacted/`, `scripts/`
+`audit/`, `configs/`, `diagrams/`, `docs/`, `screenshots/`, `screenshots-redacted/`, `scripts/`, `tests/`
+
+Run scanner regressions with `python3 -m unittest discover -s tests -v` and
+the isolated gate regressions with `bash scripts/test-checks.sh`. These are
+separate from `scripts/check.sh`. The local gate (`scripts/check.sh`) also runs `check-phase-index.py`,
+`check-secret-paths.py`, `test-secret-policy.py`, `promtool` rule tests, and
+`test-discord-notifications.py`; Forgejo CI runs all of those except
+`check-phase-index.py`, the `tests/` unittest suite, and `test-checks.sh`.
 
 ## Rules
 

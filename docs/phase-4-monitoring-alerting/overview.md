@@ -1,4 +1,9 @@
-# Phase 4: Monitoring & Alerting Overview 📈
+# Phase 4: Monitoring & Alerting Overview
+
+> **Historical Phase 4 record.** See the
+> [published monitoring configs](../../configs/phase-4-monitoring-alerting/README.md)
+> for the current sanitized baseline (UI-only) and opt-in Discord override
+> with tested alert rules.
 
 ---
 
@@ -16,8 +21,7 @@
 
 ---
 
-
-## 📖 Overview
+## Overview
 
 Phase 4 adds the **observability layer** to the HA DNS platform completed in Phase 3.
 
@@ -33,7 +37,7 @@ Phase 4 builds on that foundation by introducing monitoring, dashboards, alert r
 
 ---
 
-## 🎯 Objectives
+## Objectives
 
 The goals of this phase were to:
 
@@ -48,7 +52,7 @@ The goals of this phase were to:
 
 ---
 
-## 🧱 Monitoring Stack
+## Monitoring Stack
 
 The monitoring stack introduced in this phase includes:
 
@@ -94,9 +98,11 @@ Node Exporter was installed on both Raspberry Pi nodes to expose host-level syst
 
 ---
 
-## 🖥️ Monitoring Host Design
+## Monitoring Host Design
 
-For Phase 4, the monitoring stack was deployed on a Docker VM / monitoring host using Docker Compose.
+For Phase 4, the monitoring stack ran on the gaming workstation using
+Docker Desktop and Ubuntu WSL with Docker Compose. The move to an always-on
+Proxmox monitoring VM happened in [Phase 6](../phase-6-proxmox-omada-foundation/overview.md).
 
 The stack was later confirmed running with:
 
@@ -111,19 +117,19 @@ The stack was later confirmed running with:
 
 ---
 
-## 🌐 Monitored Endpoints
+## Monitored Endpoints
 
 The following targets were monitored during this phase:
 
 - `dns-primary` node metrics, `192.0.2.60:9100`
 - `dns-secondary` node metrics, `192.0.2.61:9100`
-- HA DNS VIP probe, `192.0.2.20:53`
+- HA DNS VIP probe, `192.0.2.10:53`
 - `dns-primary` direct DNS probe, `192.0.2.60:53`
 - `dns-secondary` direct DNS probe, `192.0.2.61:53`
 
 ---
 
-## 🛡️ Security Approach
+## Security Approach
 
 The monitoring stack was intentionally kept **LAN-only**.
 
@@ -136,11 +142,13 @@ Key security decisions included:
 - Node Exporter was not exposed through the router
 - no monitoring services were port-forwarded to the internet
 - the Discord webhook URL was stored locally as a secret file
-- the webhook secret was excluded from Git using `.gitignore`
+- the historical webhook stayed local; the repository's `.gitignore` and
+  `scripts/check-secret-paths.py` guard against committing webhook paths,
+  and opt-in Discord examples keep real secrets outside this checkout
 
 ---
 
-## 📊 Dashboards Created
+## Dashboards Created
 
 Two primary dashboards were created.
 
@@ -174,7 +182,7 @@ It included:
 
 ---
 
-## 🚨 Alerting Strategy
+## Alerting Strategy
 
 The alerting model focused on **service impact first**.
 
@@ -201,11 +209,11 @@ This helped reduce noise and avoid treating a healthy failover as a critical out
 
 ---
 
-## 🔔 Discord Alert Delivery
+## Discord Alert Delivery
 
 Discord notifications were added through Alertmanager.
 
-The final alert path is:
+The historical alert path was:
 
 ```text
 Prometheus alert.rules.yml
@@ -217,23 +225,26 @@ Discord webhook
 homelab-alerts
 ```
 
-The webhook URL is stored locally at:
+The historical deployment used this host-relative webhook path:
 
 ```text
 alertmanager/secrets/discord_webhook_url
 ```
 
-The secret is mounted into the Alertmanager container as read-only:
+The historical deployment mounted it read-only at:
 
 ```text
 /etc/alertmanager/secrets/discord_webhook_url
 ```
 
-This keeps the webhook out of the public GitHub repository.
+The baseline published Compose file stays UI-only; opt-in Discord delivery
+uses `docker-compose.discord.yml` and `alertmanager.discord.yml` with an
+external secret directory outside the checkout, guarded by `.gitignore` and
+`scripts/check-secret-paths.py`.
 
 ---
 
-## ✅ Validation Summary
+## Validation Summary
 
 Phase 4 was validated by confirming:
 
@@ -258,7 +269,7 @@ Phase 4 was validated by confirming:
 
 ---
 
-## 🏁 Outcome
+## Outcome
 
 Phase 4 completed the observability and alerting layer for the HA DNS environment.
 
@@ -274,6 +285,7 @@ At the end of this phase, the lab had:
 
 ---
 
-## 🚀 Next Step
+## Next Step
 
-With monitoring and alerting complete, the next phase is **secure remote access** and administrative path hardening.
+The next phase at the time was [secure remote access](../phase-5-tailscale-remote-access/).
+That phase is complete; this is the historical transition.

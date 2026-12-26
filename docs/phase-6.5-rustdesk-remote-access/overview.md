@@ -1,4 +1,9 @@
-# Phase 6.5 Overview: RustDesk Remote Access & VM Hardening 🔐
+# Phase 6.5 Overview: RustDesk Remote Access & VM Hardening
+
+> **Historical phase record.** Portainer Server was deployed on `container-admin-host`, with an Agent on
+> `metrics-host`. Portainer is no longer current and has not been removed.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ---
 
@@ -15,8 +20,7 @@
 
 ---
 
-
-## 📌 Purpose
+## Purpose
 
 Phase 6.5 prepares the lab for project closeout by validating remote access, VM hardening, monitoring maintenance, and backup readiness.
 
@@ -24,7 +28,7 @@ This is the final technical hardening phase before closing Project 1 and moving 
 
 ---
 
-## 🧠 Why This Phase Matters
+## Why This Phase Matters
 
 Before changing the network path in a future project, the lab needed:
 
@@ -38,18 +42,19 @@ Before changing the network path in a future project, the lab needed:
 
 ---
 
-## 🧩 Final Architecture
+## Final Architecture
 
 | Component | Host | IP |
 |---|---|---:|
 | Proxmox Host | `hypervisor` | `192.0.2.80` |
-| Omada Controller | CT 180 | `192.0.2.10` |
-| Docker Monitoring | VM 281 | `192.0.2.81` |
-| RustDesk Server | VM 183 | `192.0.2.83` |
+| Omada Controller | CT | `192.0.2.30` |
+| Docker Monitoring | VM | `192.0.2.81` |
+| RustDesk Server | VM | `192.0.2.83` |
+| Portainer Server, historical | `container-admin-host` | `192.0.2.82` |
 
 ---
 
-## 🔐 RustDesk Server
+## RustDesk Server
 
 | Item | Value |
 |---|---|
@@ -63,7 +68,7 @@ Before changing the network path in a future project, the lab needed:
 
 ---
 
-## 📊 Docker Monitoring VM
+## Docker Monitoring VM
 
 | Item | Value |
 |---|---|
@@ -78,18 +83,20 @@ Before changing the network path in a future project, the lab needed:
 
 ---
 
-## 🧭 Portainer Design
+## Portainer Design
 
 | Host | Component |
 |---|---|
 | `metrics-host` | Portainer Agent |
-| Future `container-app-host` VM | Portainer Server |
+| `container-admin-host` VM | Portainer Server, completed during final Project 1 cleanup |
 
-This keeps monitoring focused and reserves application hosting for a separate VM.
+This was the completed historical deployment, replacing the earlier future
+`container-app-host` plan. Portainer is no longer current and has not been
+removed; see the [deployment record](docker-management-portainer.md).
 
 ---
 
-## ✅ Result
+## Result
 
 The lab has validated remote access, monitoring hardening, Docker retention, disk expansion, and backup readiness.
 

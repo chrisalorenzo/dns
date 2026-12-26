@@ -1,5 +1,11 @@
 # Phase 12 Project 1 Maturity Audit
 
+> **Historical audit record.** Counts, paths and quoted findings below
+> describe the original review. They are not a current inventory. The
+> LAN/DHCP settings screenshot was deleted on 2026-10-11 in `f5069eb` because
+> a gateway address remained visible. See the
+> [Phase 6 explanation](../docs/phase-6-proxmox-omada-foundation/validation.md#3-er605-preconfiguration-validation).
+
 ## Summary
 
 - Total files scanned: 220
@@ -26,7 +32,7 @@
 The three moved image paths below now point to their redacted copies. The findings describe the original audit, before those copies were redacted.
 
 - `screenshots-redacted/phase-6/05-er605-address-reservations.jpeg`, could not read basic image dimensions
-- `screenshots/phase-6/06-er605-lan-dhcp-pihole-dns.jpeg`, could not read basic image dimensions
+- `screenshots/phase-6/06-er605-lan-dhcp-pihole-dns.jpeg` (deleted later; retained here as an audit citation), could not read basic image dimensions
 - `screenshots/phase-6/03-proxmox-node-summary.jpeg`, could not read basic image dimensions
 - `screenshots-redacted/phase-6/02-proxmox-storage-layout-before-hdd.jpeg`, could not read basic image dimensions
 - `screenshots-redacted/phase-6/01-omada-lxc-package-install.jpeg`, could not read basic image dimensions

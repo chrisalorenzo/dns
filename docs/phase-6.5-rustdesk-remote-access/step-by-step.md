@@ -1,4 +1,10 @@
-# Phase 6.5 Step-by-Step: RustDesk Remote Access & VM Hardening 🔐
+# Phase 6.5 Step-by-Step: RustDesk Remote Access & VM Hardening
+
+> **Superseded procedure.** This is the historical implementation record.
+> It is superseded by the [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md).
+> Current network work is documented in [netlab](https://github.com/stayZ3RO/netlab).
+> These steps must not be run against current infrastructure. Addresses are
+> documentation examples, not live connection details.
 
 ---
 
@@ -14,7 +20,6 @@
 | Documentation Hub | [docs/](../README.md) |
 
 ---
-
 
 ## Step 1: Validate RustDesk Debian VM
 
@@ -50,9 +55,9 @@
 
 ## Step 8: Rename Docker Monitoring VM
 
-[Proxmox VM renamed metrics-host](../../screenshots-redacted/phase-6.5/)
+[Proxmox VM renamed metrics-host](../../screenshots-redacted/phase-6.5/01-proxmox-vm-renamed-metrics-host.png)
 
-[Ubuntu hostname renamed metrics-host](../../screenshots-redacted/phase-6.5/)
+[Ubuntu hostname renamed metrics-host](../../screenshots-redacted/phase-6.5/02-ubuntu-hostname-renamed-metrics-host.png)
 
 ## Step 9: Validate Monitoring Before Maintenance
 

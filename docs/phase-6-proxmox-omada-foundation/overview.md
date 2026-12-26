@@ -1,6 +1,10 @@
-# Phase 6 Overview: Proxmox, Omada & Docker Monitoring Foundation 🧱
+# Phase 6 Overview: Proxmox, Omada & Docker Monitoring Foundation
 
-## 📌 Purpose
+> **Historical phase record.** The Omada controller was deployed in Phase 6 and is now retired.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
+
+## Purpose
 
 Phase 6 built the dedicated infrastructure layer for the home lab.
 
@@ -10,7 +14,7 @@ This phase moved monitoring and network management into Proxmox.
 
 ---
 
-## 🎯 Phase Goals
+## Phase Goals
 
 - Deploy Proxmox on the Dell OptiPlex
 - Host Omada Controller in an LXC container
@@ -23,7 +27,7 @@ This phase moved monitoring and network management into Proxmox.
 
 ---
 
-## 🔴 Before Phase 6
+## Before Phase 6
 
 ```text
 Gaming PC
@@ -43,11 +47,11 @@ Limitations:
 
 ---
 
-## 🟢 After Phase 6
+## After Phase 6
 
 ```text
 Proxmox Host - 192.0.2.80
-├── Omada Controller LXC - 192.0.2.10
+├── Omada Controller LXC - 192.0.2.30
 └── Docker Monitoring VM - 192.0.2.81
     ├── Grafana
     ├── Prometheus
@@ -59,14 +63,14 @@ The gaming PC is no longer required for always-on monitoring.
 
 ---
 
-## 🌐 IP Plan
+## IP Plan
 
 | Device / Service | IP Address | Purpose |
 |---|---:|---|
 | Gateway / Future ER605 LAN | `192.0.2.1` | Default gateway |
 | Managed Switch | `192.0.2.59` temporary / `192.0.2.2` planned | Switch pre-staging and future core switch |
-| Omada Controller LXC | `192.0.2.10` | Omada software controller |
-| Pi-hole VIP | `192.0.2.20` | HA DNS endpoint |
+| Omada Controller LXC | `192.0.2.30` | Omada software controller |
+| Pi-hole VIP | `192.0.2.10` | HA DNS endpoint |
 | dns-primary | `192.0.2.60` | Pi-hole / Unbound node 1 |
 | dns-secondary | `192.0.2.61` | Pi-hole / Unbound node 2 |
 | Proxmox Host | `192.0.2.80` | Virtualization host |
@@ -75,7 +79,7 @@ The gaming PC is no longer required for always-on monitoring.
 
 ---
 
-## 🧠 Infrastructure Decisions
+## Infrastructure Decisions
 
 ### Why Proxmox?
 
@@ -83,7 +87,8 @@ Proxmox provides a dedicated virtualization layer for running core services inde
 
 ### Why Omada Controller as LXC?
 
-The Omada Controller runs efficiently in an LXC and avoids needing a separate hardware controller.
+The historical Omada Controller ran in an LXC, avoiding a separate hardware
+controller. It is now retired.
 
 ### Why a Docker Monitoring VM?
 
@@ -95,11 +100,11 @@ Adopting and validating the switch before cutover reduces risk during the live n
 
 ---
 
-## 🧪 Screenshot Evidence
+## Screenshot Evidence
 
 ![Proxmox node summary](../../screenshots/phase-6/03-proxmox-node-summary.jpeg)
 
-[Omada Controller dashboard](../../screenshots/phase-6/)
+[Omada Controller dashboard](../../screenshots/phase-6/04-controller-dashboard.jpeg)
 
 ![Docker Compose monitoring stack running](../../screenshots-redacted/phase-6/08-docker-compose-monitoring-running.png)
 
@@ -107,6 +112,6 @@ Adopting and validating the switch before cutover reduces risk during the live n
 
 ---
 
-## ✅ Final Result
+## Final Result
 
 Phase 6 created the service foundation required to close out the HA DNS infrastructure project and prepare for future segmentation work.

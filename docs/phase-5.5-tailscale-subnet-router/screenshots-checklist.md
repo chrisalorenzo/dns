@@ -1,6 +1,10 @@
 # Phase 5.5 Screenshot Checklist
 
-Screenshot folder:
+The folder below is an intended location only. It and the 18 listed
+screenshots are not tracked. These are uncollected evidence entries, not
+proof of completed screenshot capture; see the [phase record](README.md#screenshot-evidence).
+
+Intended screenshot folder:
 
 ~~~text
 screenshots/phase-5.5-tailscale-subnet-router/
@@ -8,7 +12,8 @@ screenshots/phase-5.5-tailscale-subnet-router/
 
 ## Required Screenshots
 
-Role labels replace filenames that contain machine identifiers. Existing images are unchanged.
+Role labels describe the intended evidence. No image collection exists at
+this path.
 
 | File or evidence label | Description |
 |---|---|

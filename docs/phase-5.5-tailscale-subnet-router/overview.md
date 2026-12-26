@@ -1,4 +1,8 @@
-# Phase 5.5 Overview: Tailscale Subnet Router 🔐
+# Phase 5.5 Overview: Tailscale Subnet Router
+
+> **Historical phase record.** Omada was a historical validation target and is now retired.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ![status](https://img.shields.io/badge/status-complete-brightgreen)
 ![scope](https://img.shields.io/badge/scope-remote_access-blue)
@@ -21,7 +25,8 @@ The subnet router solves this by advertising the home LAN subnet into Tailscale:
 192.0.2.0/24
 ~~~
 
-Trusted Tailscale clients can now reach internal services such as Pi-hole, Proxmox, Grafana, Omada, and RustDesk without exposing those services publicly.
+Phase 5.5 validated trusted Tailscale client access to Pi-hole, Proxmox,
+Grafana, Omada and RustDesk without public forwarding. Omada is now retired.
 
 ## VM Role
 
@@ -51,16 +56,18 @@ Not included:
 - Docker
 - Application hosting
 
-## Final Remote Access Targets
+## Historical Remote Access Targets
 
 | Service | Address |
 |---|---|
-| Pi-hole VIP | `http://192.0.2.20/admin` |
+| Pi-hole VIP | `http://192.0.2.10/admin` |
 | Proxmox | `https://192.0.2.80:8006` |
 | Grafana | `http://192.0.2.81:3000` |
-| Omada Controller | `https://192.0.2.10` |
+| Omada Controller, now retired | `https://192.0.2.30` |
 | RustDesk Server | `192.0.2.83` |
 
 ## Outcome
 
-Remote trusted devices can access core lab services through Tailscale using normal LAN IP addresses with no public port forwarding.
+At the end of Phase 5.5, trusted remote devices could reach the historical
+targets through Tailscale without public forwarding. This is not a current
+service inventory.

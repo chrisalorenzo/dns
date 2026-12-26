@@ -1,4 +1,9 @@
-# Phase 6.5 Validation: RustDesk Remote Access & VM Hardening ✅
+# Phase 6.5 Validation: RustDesk Remote Access & VM Hardening
+
+> **Historical phase record.** Portainer Server was deployed on `container-admin-host`, with an Agent on
+> `metrics-host`. Portainer is no longer current and has not been removed.
+> See [Project 1 closeout](../project-closeout.md) and [current status](../../phase-state.md)
+> for the later service state and the follow-up network project.
 
 ---
 
@@ -14,7 +19,6 @@
 | Documentation Hub | [docs/](../README.md) |
 
 ---
-
 
 ## Validation Summary
 
@@ -66,9 +70,9 @@
 
 ## Docker Monitoring Maintenance Validation
 
-[Proxmox VM renamed metrics-host](../../screenshots-redacted/phase-6.5/)
+[Proxmox VM renamed metrics-host](../../screenshots-redacted/phase-6.5/01-proxmox-vm-renamed-metrics-host.png)
 
-[Ubuntu hostname renamed metrics-host](../../screenshots-redacted/phase-6.5/)
+[Ubuntu hostname renamed metrics-host](../../screenshots-redacted/phase-6.5/02-ubuntu-hostname-renamed-metrics-host.png)
 
 ![Monitoring stack before maintenance](../../screenshots-redacted/phase-6.5/03-monitoring-stack-before-maintenance.png)
 
@@ -92,4 +96,10 @@
 
 Phase 6.5 passed validation.
 
-The lab now has working LAN-only RustDesk remote access, a hardened monitoring VM, controlled Docker and Prometheus retention, a Portainer Agent ready for future centralized management, expanded disk capacity, and final backup evidence.
+The recorded phase results covered LAN-only RustDesk access, monitoring
+hardening, retention limits, disk expansion and backup creation. Final
+cleanup completed Portainer Server on `container-admin-host` and connected
+the `metrics-host` Agent, as recorded in the
+[Portainer validation](docker-management-portainer.md#validation). Portainer
+is no longer current and has not been removed. No backup restore result is
+recorded here.

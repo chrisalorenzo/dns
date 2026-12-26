@@ -1,4 +1,10 @@
-# Docker Management & Portainer Visibility 🐳
+# Docker Management & Portainer Visibility
+
+> **Superseded deployment procedure.** This is the completed historical
+> Portainer Server and Agent record. It is superseded by
+> [current status](../../phase-state.md): Portainer is no longer the current
+> Docker manager and has not been removed. These deployment steps and
+> firewall commands must not be run.
 
 ![status](https://img.shields.io/badge/status-complete-brightgreen)
 ![scope](https://img.shields.io/badge/scope-docker_visibility-blue)
@@ -9,7 +15,9 @@
 
 As part of final Project 1 cleanup, Docker visibility was centralized using Portainer.
 
-The design separates Docker management from monitoring workloads. Portainer Server runs on its own dedicated VM, while the existing monitoring VM keeps its monitoring stack and only runs a Portainer Agent for visibility.
+The historical design separated management and monitoring. Portainer Server
+ran on `container-admin-host`, and `metrics-host` ran the monitoring stack
+and Portainer Agent. Portainer is no longer current and has not been removed.
 
 ## Final Design
 
@@ -19,7 +27,7 @@ The design separates Docker management from monitoring workloads. Portainer Serv
 | `metrics-host` | `192.0.2.81` | Prometheus, Grafana, Alertmanager, Blackbox, Portainer Agent |
 | `remote-access-host` | `192.0.2.83` | RustDesk only |
 
-## Design Rules
+## Historical Design Rules
 
 - Portainer Server runs only on `container-admin-host`.
 - Monitoring containers stay on `metrics-host`.
@@ -67,7 +75,7 @@ https://192.0.2.82:9443
 
 ## metrics-host Agent
 
-The monitoring VM runs the existing monitoring stack and a Portainer Agent.
+The monitoring VM ran the stack and a Portainer Agent during this deployment.
 
 ~~~yaml
 services:
@@ -101,7 +109,11 @@ sudo ufw allow from 192.0.2.82 to any port 9001 proto tcp
 
 ## Validation
 
-Validated:
+The written phase record reports the following historical validation. The
+Portainer screenshot checklist is uncollected evidence, so it does not
+independently prove these results:
+
+Validated at the time:
 
 - Portainer Server running on `container-admin-host`
 - Portainer Agent running on `metrics-host`
@@ -113,4 +125,6 @@ Validated:
 
 ## Outcome
 
-Docker visibility is now centralized without mixing management, monitoring, and RustDesk responsibilities.
+At closeout, Portainer provided centralized Docker visibility from
+`container-admin-host`. Portainer is no longer current and has not been
+removed. This page does not establish the current management service.

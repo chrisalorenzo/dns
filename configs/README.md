@@ -1,4 +1,4 @@
-# Config Examples ⚙️
+# Config Examples
 
 This folder contains sanitized configuration examples and references used throughout the Home Network Infrastructure Lab.
 
@@ -41,7 +41,7 @@ Use placeholders or `.example` files when documenting sensitive configs.
 |---|---|
 | Pi-hole | DNS filtering and local visibility |
 | Keepalived | HA DNS VIP failover |
-| Gravity Sync | Pi-hole rule replication |
+| Gravity Sync | Historical Pi-hole replication, replaced by Nebula Sync; see [current status](../phase-state.md) |
 | Unbound | Recursive DNS resolution |
 | Prometheus | Metrics collection |
 | Grafana | Dashboards |
